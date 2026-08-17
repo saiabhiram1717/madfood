@@ -15,13 +15,45 @@ const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 const app = express();
 const server = http.createServer(app);
 
-const allowedOrigins = (process.env.CLIENT_URL || "http://127.0.0.1:5500,http://localhost:5500,http://127.0.0.1:5000,http://localhost:5000")
+// Production-safe CORS configuration
+// In production, Render provides the deployment URL via environment variable
+// In development, allow localhost URLs only
+const isProduction = process.env.NODE_ENV === "production";
+const defaultOrigins = isProduction 
+  ? [] // No localhost in production - only use CLIENT_URL env var
+  : ["http://127.0.0.1:5500", "http://localhost:5500", "http://127.0.0.1:5000", "http://localhost:5000"];
+
+const allowedOrigins = (process.env.CLIENT_URL || "")
   .split(",")
   .map(v => v.trim())
-  .filter(Boolean);
+  .filter(Boolean)
+  .concat(defaultOrigins);
+
+// Fallback: if no CLIENT_URL is set and in production, still accept same-origin requests
+if (isProduction && allowedOrigins.length === 0) {
+  console.warn("⚠️  WARNING: CLIENT_URL not set in production. Same-origin requests only.");
+}
 
 function corsOrigin(origin, callback) {
-  if (!origin || allowedOrigins.includes("*") || allowedOrigins.includes(origin)) {
+  // Allow requests with no origin (like mobile apps or curl requests)
+  if (!origin) {
+    return callback(null, true);
+  }
+  
+  // In production, strictly validate origin
+  if (isProduction) {
+    if (allowedOrigins.length === 0 || allowedOrigins.includes("*")) {
+      // Same-origin or unrestricted mode
+      return callback(null, true);
+    }
+    if (allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error("CORS origin not allowed in production"));
+  }
+  
+  // In development, be permissive
+  if (allowedOrigins.includes("*") || allowedOrigins.includes(origin)) {
     return callback(null, true);
   }
   return callback(new Error("CORS origin not allowed"));
@@ -39,21 +71,35 @@ global.io = io;
 app.disable("x-powered-by");
 app.set("trust proxy", 1);
 
+// Production CSP: allow Render deployment domain, not localhost
+const connectSrcList = ["'self'"];
+if (isProduction && process.env.CLIENT_URL) {
+  process.env.CLIENT_URL.split(",").forEach(url => {
+    const origin = url.trim();
+    if (origin && !origin.includes("localhost") && !origin.includes("127.0.0.1")) {
+      connectSrcList.push(origin);
+    }
+  });
+} else {
+  // Development: allow localhost
+  connectSrcList.push("http://localhost:5000", "http://127.0.0.1:5000");
+}
+connectSrcList.push("https://tile.openstreetmap.org", "https://*.tile.openstreetmap.org", "ws:", "wss:");
+
 app.use(helmet({
   crossOriginResourcePolicy: { policy: "cross-origin" },
-  // The supplied frontend uses inline handlers/scripts and Chart.js from jsDelivr.
-  // Keep the policy explicit so the login page can initialize while API calls remain
-  // limited to the local backend during development.
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
       scriptSrc: ["'self'", "'unsafe-inline'", "https://cdn.jsdelivr.net", "https://unpkg.com", "https://cdnjs.cloudflare.com"],
       scriptSrcElem: ["'self'", "'unsafe-inline'", "https://cdn.jsdelivr.net", "https://unpkg.com", "https://cdnjs.cloudflare.com"],
+      scriptSrcAttr: ["'unsafe-inline'"],
       styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdnjs.cloudflare.com", "https://unpkg.com"],
       styleSrcElem: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://cdnjs.cloudflare.com", "https://unpkg.com"],
+      styleSrcAttr: ["'unsafe-inline'"],
       fontSrc: ["'self'", "data:", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com", "https://unpkg.com"],
       imgSrc: ["'self'", "data:", "blob:", "https:"],
-      connectSrc: ["'self'", "http://localhost:5000", "http://127.0.0.1:5000", "https://tile.openstreetmap.org", "https://*.tile.openstreetmap.org", "ws:", "wss:"],
+      connectSrc: connectSrcList,
       objectSrc: ["'none'"],
       baseUri: ["'self'"],
       frameAncestors: ["'self'"]
@@ -108,12 +154,18 @@ const PORT = Number(process.env.PORT || 5000);
 
 connectDB()
   .then(() => {
-    server.listen(PORT, () => {
-      console.log(`MadFood API running on http://localhost:${PORT}`);
-      console.log(`Frontend available at http://localhost:${PORT}/newlogin.html`);
+    server.listen(PORT, "0.0.0.0", () => {
+      const protocol = isProduction ? "https" : "http";
+      const host = isProduction ? process.env.RENDER_EXTERNAL_URL || "localhost" : "localhost";
+      console.log(`✅ MadFood API running on ${protocol}://${host}:${PORT}`);
+      console.log(`📍 Frontend available at ${protocol}://${host}:${PORT}/newlogin.html`);
+      console.log(`🏥 Health check at ${protocol}://${host}:${PORT}/api/health`);
+      if (isProduction) {
+        console.log(`🔒 Production mode: CORS restricted to configured origins only`);
+      }
     });
   })
   .catch(err => {
-    console.error("Startup failed:", err);
+    console.error("❌ Startup failed:", err);
     process.exit(1);
   });

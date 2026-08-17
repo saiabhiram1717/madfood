@@ -4612,7 +4612,11 @@
         }
 
         async function apiFetch(url, options = {}) {
-            const API_BASE = window.MadFoodAPI?.API_BASE || 'http://localhost:5000';
+            const currentOrigin = window.location && window.location.origin && window.location.origin !== 'null' ? window.location.origin : '';
+            const API_BASE = window.MadFoodAPI?.API_BASE || currentOrigin || '';
+            if (!API_BASE) {
+                throw new Error('API base URL not configured. Cannot proceed in production.');
+            }
             const fetchOptions = {
                 method: options.method || 'GET',
                 headers: { 'Content-Type': 'application/json', ...(options.headers || {}) }

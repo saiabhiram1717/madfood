@@ -20,7 +20,7 @@ MadFood is a Node.js + Express + MongoDB/Mongoose food-delivery platform with cu
 - `BUG_FIX_REPORT.md` — verification and limitations
 - `FEATURES.md` — feature inventory
 
-## Setup
+## Development
 1. Install Node.js 20 or newer.
 2. Copy `madfood-backend/madfood-backend/.env.example` to `.env`.
 3. Fill in MongoDB and any optional external-service credentials.
@@ -28,7 +28,33 @@ MadFood is a Node.js + Express + MongoDB/Mongoose food-delivery platform with cu
 5. Start development mode with `npm run dev`, or production mode with `npm start`.
 6. Open `http://localhost:5000/newlogin.html`.
 
-## Environment
+## Production Deployment
+**⚠️ CRITICAL:** The application has been hardened for production deployment on Render.
+
+See [RENDER_DEPLOYMENT_GUIDE.md](./RENDER_DEPLOYMENT_GUIDE.md) for step-by-step instructions.
+
+**Key Points:**
+- Frontend and API are served from the same Render service (same-origin architecture)
+- No hard-coded localhost URLs in production
+- Production-safe CORS and CSP configuration
+- MongoDB Atlas for production database
+- Environment variables for all secrets
+
+**Production Architecture:**
+```
+User Browser (HTTPS)
+    ↓
+Render (https://your-app.onrender.com)
+  ├ Frontend (/newlogin.html)
+  ├ API (/api/...)
+  └ Express Server
+       ↓
+    MongoDB Atlas
+```
+
+---
+
+## Environment Variables
 Never commit `.env`. The deliverable intentionally contains only `.env.example`.
 
 Required:

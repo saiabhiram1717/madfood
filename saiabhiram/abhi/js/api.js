@@ -1,9 +1,16 @@
 (() => {
   "use strict";
 
-  const DEFAULT_API_BASE = "http://localhost:5000";
+  // Production-safe API configuration
+  // In production, always use same-origin (/api) unless explicitly configured
   const configured = (window.MADFOOD_CONFIG && window.MADFOOD_CONFIG.API_BASE) || "";
-  const API_BASE = configured || (window.location.protocol === "file:" ? DEFAULT_API_BASE : DEFAULT_API_BASE);
+  const currentOrigin = window.location && window.location.origin && window.location.origin !== "null" ? window.location.origin : "";
+  
+  // CRITICAL: Never use localhost in production
+  // If running on file:// protocol, only use if explicitly configured
+  const isProduction = currentOrigin && !currentOrigin.includes("localhost") && !currentOrigin.includes("127.0.0.1");
+  const DEFAULT_API_BASE = isProduction ? currentOrigin : "http://localhost:5000";
+  const API_BASE = configured || currentOrigin || DEFAULT_API_BASE;
 
   function getToken() {
     return localStorage.getItem("madfood_token") || "";
