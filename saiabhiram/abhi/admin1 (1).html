@@ -1,0 +1,3706 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mad Foods Enterprise Admin Dashboard</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg: #060405;
+            --bg-2: rgba(255,255,255,0.04);
+            --surface: rgba(255,255,255,0.05);
+            --surface-2: rgba(255,255,255,0.06);
+            --border: rgba(255, 255, 255, 0.08);
+            --text: #f3f0ec;
+            --muted: rgba(243,240,236,0.78);
+            --brand: #ff1b2e;
+            --brand-2: #a1131f;
+            --success: #8dd96f;
+            --info: #38bdf8;
+            --warning: #ff4d4d;
+            --danger: #ef4444;
+            --radius: 14px;
+            --shadow: 0 14px 45px 0 rgba(0, 0, 0, 0.85);
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --panel-bg: rgba(255,255,255,0.04);
+        }
+
+        [data-theme="light"] {
+            --bg: #f2f2f2;
+            --bg-2: rgba(255,255,255,0.95);
+            --surface: rgba(255,255,255,0.92);
+            --surface-2: rgba(255,255,255,0.98);
+            --border: rgba(0, 0, 0, 0.12);
+            --text: #1f1f23;
+            --muted: #5f6368;
+            --brand: #d8000c;
+            --brand-2: #7a0e14;
+            --success: #2a7a3b;
+            --info: #38bdf8;
+            --warning: #d84315;
+            --danger: #ef4444;
+            --shadow: 0 14px 45px 0 rgba(0, 0, 0, 0.12);
+            --glass: rgba(255, 255, 255, 0.9);
+            --glass-border: rgba(0, 0, 0, 0.08);
+            --panel-bg: rgba(255,255,255,0.85);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at top left, rgba(255, 27, 46, 0.12), transparent 25%), radial-gradient(circle at bottom right, rgba(255, 77, 90, 0.08), transparent 18%);
+        }
+
+        body[data-theme="light"] {
+            background-image: radial-gradient(circle at top left, rgba(216, 21, 27, 0.08), transparent 25%), radial-gradient(circle at bottom right, rgba(255, 77, 90, 0.05), transparent 18%);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .tiny {
+            font-size: 12px;
+        }
+
+        /* LOGIN */
+
+        .login-screen {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            background:
+                radial-gradient(800px 400px at 80% 10%, rgba(255, 106, 26, 0.15), transparent 60%),
+                radial-gradient(700px 500px at 10% 90%, rgba(56, 189, 248, 0.12), transparent 60%),
+                var(--bg);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 36px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .brand-mark {
+            width: 56px;
+            height: 56px;
+            display: grid;
+            place-items: center;
+            border-radius: 16px;
+            font-size: 28px;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            box-shadow: 0 8px 20px rgba(255, 106, 26, 0.4);
+        }
+
+        .login-card h1 {
+            margin: 20px 0 4px;
+            font-size: 24px;
+        }
+
+        .login-card p,
+        .login-card small {
+            color: var(--muted);
+        }
+
+        .login-card label {
+            display: block;
+            margin: 16px 0 6px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .login-card input {
+            width: 100%;
+            padding: 12px 14px;
+            color: var(--text);
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .login-card input:focus {
+            border-color: var(--brand);
+        }
+
+        .btn-primary {
+            width: 100%;
+            margin-top: 22px;
+            margin-bottom: 12px;
+            padding: 12px;
+            color: white;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            border: none;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 12px 30px rgba(255, 27, 46, 0.22);
+        }
+
+        .glass-card, .card, .table-wrap, .doc-box, .action-box, .support-card, .search, .nav-link.active, .icon-btn, .language-select {
+            transition: all 0.25s ease;
+        }
+
+        .shell {
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr);
+            min-height: 100vh;
+        }
+
+        .shell {
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr);
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            padding: 20px 14px;
+            overflow-y: auto;
+            background: var(--panel-bg);
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(18px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            padding: 0 8px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            font-size: 20px;
+            color: white;
+        }
+
+        .logo-title {
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .logo-sub {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .nav-group {
+            padding: 14px 12px 6px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 9px 12px;
+            color: var(--muted);
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 500;
+            transition: all 0.15s ease;
+        }
+
+        .nav-link span {
+            font-size: 16px;
+        }
+
+        .nav-link:hover {
+            background: var(--surface);
+            color: var(--text);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, rgba(255, 106, 26, 0.18), rgba(255, 138, 61, 0.08));
+            color: var(--brand);
+        }
+
+        /* MAIN */
+
+        .main {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 24px;
+            background: rgba(255,255,255,0.04);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(18px);
+        }
+
+        [data-theme="light"] .topbar {
+            background: rgba(255,255,255,0.92);
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .search {
+            flex: 1;
+            max-width: 480px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: var(--panel-bg);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+        }
+
+        .search input {
+            flex: 1;
+            min-width: 0;
+            color: var(--text);
+            background: transparent;
+            border: none;
+            outline: none;
+            font-size: 13.5px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: auto;
+        }
+
+        .icon-btn {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            color: var(--text);
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 14px;
+            font-size: 16px;
+            transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--brand);
+        }
+
+        .icon-btn .dot {
+            position: absolute;
+            top: 8px;
+            right: 9px;
+            width: 8px;
+            height: 8px;
+            background: var(--brand);
+            border-radius: 50%;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .content {
+            width: 100%;
+            max-width: 1600px;
+            padding: 28px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .page-header p {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 13.5px;
+        }
+
+        .page-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            color: var(--text);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn.primary {
+            color: white;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            border-color: transparent;
+        }
+
+        .btn:hover {
+            border-color: var(--brand);
+        }
+
+        .btn.success {
+            color: white;
+            background: var(--success);
+            border-color: transparent;
+        }
+
+        .btn.danger {
+            color: white;
+            background: var(--danger);
+            border-color: transparent;
+        }
+
+        .btn.warning {
+            color: #111;
+            background: var(--warning);
+            border-color: transparent;
+        }
+
+        /* KPI */
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .kpi {
+            position: relative;
+            overflow: hidden;
+            padding: 18px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        .kpi-label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .kpi-value {
+            margin-top: 8px;
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .kpi-delta {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .kpi-delta.up {
+            color: var(--success);
+        }
+
+        .kpi-delta.down {
+            color: var(--danger);
+        }
+
+        .kpi-icon {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            font-size: 18px;
+        }
+
+        .kpi.brand .kpi-icon {
+            background: rgba(255, 106, 26, 0.15);
+            color: var(--brand);
+        }
+
+        .kpi.success .kpi-icon {
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--success);
+        }
+
+        .kpi.info .kpi-icon {
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--info);
+        }
+
+        .kpi.warning .kpi-icon {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+        }
+
+        /* CARDS */
+
+        .grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .grid.cols-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .grid.cols-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .grid.cols-12 {
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+        }
+
+        .card {
+            padding: 20px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        .card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .card-sub {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .chart-box {
+            position: relative;
+            height: 280px;
+        }
+
+        .chart-box.sm {
+            height: 220px;
+        }
+
+        .chart-box.lg {
+            height: 340px;
+        }
+
+        /* TABLE */
+
+        .table-wrap {
+            overflow: hidden;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        .table-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table-controls .search {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            color: var(--muted);
+            background: var(--surface-2);
+            border-bottom: 1px solid var(--border);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border);
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: var(--surface-2);
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        .bold {
+            font-weight: 700;
+        }
+
+        .mono {
+            color: var(--muted);
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 12px;
+        }
+
+        /* BADGES */
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px;
+            color: var(--muted);
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: currentColor;
+            border-radius: 50%;
+        }
+
+        .badge.success {
+            background: rgba(34, 197, 94, 0.12);
+            color: var(--success);
+            border-color: rgba(34, 197, 94, 0.3);
+        }
+
+        .badge.info {
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--info);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .badge.warning {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+
+        .badge.danger {
+            background: rgba(239, 68, 68, 0.12);
+            color: var(--danger);
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .badge.brand {
+            background: rgba(255, 106, 26, 0.15);
+            color: var(--brand);
+            border-color: rgba(255, 106, 26, 0.3);
+        }
+
+        .avatar-sm {
+            width: 32px;
+            height: 32px;
+            display: inline-grid;
+            place-items: center;
+            margin-right: 10px;
+            vertical-align: middle;
+            color: white;
+            background: linear-gradient(135deg, var(--info), var(--brand));
+            border-radius: 50%;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .user-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-cell .name {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .user-cell .sub {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* PROGRESS */
+
+        .progress {
+            width: 120px;
+            height: 6px;
+            overflow: hidden;
+            background: var(--surface-2);
+            border-radius: 999px;
+        }
+
+        .progress>div {
+            height: 100%;
+            background: linear-gradient(90deg, var(--brand), var(--brand-2));
+        }
+
+        /* LIVE LIST */
+
+        .live-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .live-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 14px;
+            background: var(--surface-2);
+            border-left: 3px solid var(--brand);
+            border-radius: 10px;
+        }
+
+        .pulse {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        .col-span-8 {
+            grid-column: span 8;
+        }
+
+        .col-span-6 {
+            grid-column: span 6;
+        }
+
+        .col-span-4 {
+            grid-column: span 4;
+        }
+
+        /* RESPONSIVE */
+
+        .mobile-only {
+            display: none;
+        }
+
+        @media (max-width: 900px) {
+            .shell {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: fixed;
+                left: -280px;
+                z-index: 100;
+                width: 260px;
+                transition: left 0.25s ease;
+            }
+
+            .sidebar.open {
+                left: 0;
+            }
+
+            .mobile-only {
+                display: grid;
+            }
+
+            .grid.cols-2,
+            .grid.cols-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .col-span-8,
+            .col-span-6,
+            .col-span-4 {
+                grid-column: span 12;
+            }
+
+            .content {
+                padding: 18px;
+            }
+        }
+
+
+        /* ================= EXTRA FEATURES: PROFILE, LANGUAGE, DOCUMENT MODAL ================= */
+
+        .language-select {
+            height: 38px;
+            padding: 0 10px;
+            color: var(--text);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            outline: none;
+            font-weight: 600;
+        }
+
+        .profile-uploader {
+            position: relative;
+            width: 38px;
+            height: 38px;
+            display: inline-grid;
+            place-items: center;
+            overflow: hidden;
+            border-radius: 50%;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--info), var(--brand));
+        }
+
+        .profile-uploader img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .profile-uploader.has-image img {
+            display: block;
+        }
+
+        .profile-uploader.has-image span {
+            display: none;
+        }
+
+        .profile-uploader small {
+            position: absolute;
+            right: -2px;
+            bottom: -2px;
+            width: 18px;
+            height: 18px;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: var(--brand);
+            border: 2px solid var(--surface);
+            border-radius: 50%;
+            font-size: 9px;
+        }
+
+        .doc-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(0, 0, 0, 0.72);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+        }
+
+        .doc-modal.active {
+            display: flex;
+        }
+
+        .doc-box {
+            width: min(760px, 100%);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .doc-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .doc-body {
+            padding: 18px;
+        }
+
+        .doc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+        }
+
+        .doc-card {
+            min-height: 140px;
+            padding: 16px;
+            background: var(--surface-2);
+            border: 1px dashed var(--border);
+            border-radius: 14px;
+        }
+
+        .doc-card h4 {
+            margin: 0 0 10px;
+        }
+
+        .doc-card p {
+            margin: 4px 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .action-cell {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* ================= WORKING ACTIONS + SUPPORT CENTER ================= */
+        .action-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(0, 0, 0, 0.72);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+        }
+
+        .action-modal.active {
+            display: flex;
+        }
+
+        .action-box {
+            width: min(560px, 100%);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .action-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .action-body {
+            padding: 18px;
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .form-grid input,
+        .form-grid select,
+        .form-grid textarea {
+            width: 100%;
+            padding: 12px 14px;
+            color: var(--text);
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .toast {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 12000;
+            display: none;
+            max-width: 360px;
+            padding: 14px 16px;
+            color: white;
+            background: linear-gradient(135deg, var(--brand), var(--brand-2));
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            font-weight: 700;
+        }
+
+        .toast.active {
+            display: block;
+        }
+
+        .support-card {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+            padding: 14px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .support-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .chat-box {
+            margin-top: 14px;
+            padding: 14px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+        }
+
+        .chat-message {
+            margin: 8px 0;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(255, 106, 26, 0.12);
+        }
+
+        /* Map Demo Styles */
+        .map-demo {
+            position: relative;
+            height: 220px;
+            background: radial-gradient(ellipse at center, #1a2332, #0b0d12);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .pin {
+            position: absolute;
+            font-size: 28px;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .pin.p1 {
+            top: 30%;
+            left: 20%;
+            animation-delay: 0s;
+        }
+        .pin.p2 {
+            top: 60%;
+            left: 50%;
+            animation-delay: 0.5s;
+        }
+        .pin.p3 {
+            top: 25%;
+            left: 70%;
+            animation-delay: 1s;
+        }
+        .pin.p4 {
+            top: 70%;
+            left: 30%;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .heatmap {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .heatmap>div {
+            padding: 10px 16px;
+            background: var(--surface-2);
+            border-radius: 8px;
+            font-weight: 600;
+            border-left: 4px solid var(--brand);
+        }
+
+        .support-card .badge {
+            margin-top: 4px;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= APP SHELL ================= -->
+
+    <section class="shell" id="appShell">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-burger"></i>
+                </div>
+
+                <div>
+                    <div class="logo-title">Mad Foods</div>
+                    <div class="logo-sub">Enterprise Admin</div>
+                </div>
+            </div>
+
+            <div class="nav-group">Overview</div>
+
+            <a class="nav-link active" data-page="dashboard">
+                <span>📊</span> Master Dashboard
+            </a>
+
+            <a class="nav-link" data-page="analytics">
+                <span>📈</span> Revenue Analytics
+            </a>
+
+            <a class="nav-link" data-page="bi">
+                <span>🧠</span> BI Dashboard
+            </a>
+
+            <a class="nav-link" data-page="monitor">
+                <span>⚡</span> Real-Time Orders
+            </a>
+
+            <a class="nav-link" data-page="tracking">
+                <span>🗺️</span> Live Delivery Tracking
+            </a>
+
+            <div class="nav-group">Marketplace</div>
+
+            <a class="nav-link" data-page="customers">
+                <span>👥</span> Customer Management
+            </a>
+
+            <a class="nav-link" data-page="restaurants">
+                <span>🏪</span> Restaurant Management
+            </a>
+
+            <a class="nav-link" data-page="partners">
+                <span>🛵</span> Delivery Partners
+            </a>
+
+            <a class="nav-link" data-page="catalog">
+                <span>🍱</span> Food Catalog
+            </a>
+
+            <div class="nav-group">Operations</div>
+
+            <a class="nav-link" data-page="orders">
+                <span>📦</span> Orders Management
+            </a>
+
+            <a class="nav-link" data-page="payments">
+                <span>💳</span> Payments Management
+            </a>
+
+            <a class="nav-link" data-page="reviews">
+                <span>⭐</span> Reviews Moderation
+            </a>
+
+            <a class="nav-link" data-page="coupons">
+                <span>🎟️</span> Coupon Management
+            </a>
+
+            <div class="nav-group">System</div>
+
+            <a class="nav-link" data-page="logs">
+                <span>📜</span> User Activity Logs
+            </a>
+
+            <a class="nav-link" data-page="notifications">
+                <span>🔔</span> Notifications
+            </a>
+
+            <a class="nav-link" data-page="support">
+                <span>📞</span> Support Center
+            </a>
+
+            <a class="nav-link" data-page="cms">
+                <span>📝</span> CMS Management
+            </a>
+
+            <a class="nav-link" data-page="reports">
+                <span>📁</span> Reports Center
+            </a>
+
+            <a class="nav-link" data-page="settings">
+                <span>⚙️</span> System Settings
+            </a>
+
+            <a class="nav-link" data-page="roles">
+                <span>🔐</span> Role & Permissions
+            </a>
+
+        </aside>
+
+        <!-- MAIN -->
+
+        <main class="main">
+
+            <!-- TOPBAR -->
+
+            <header class="topbar">
+
+                <button class="icon-btn mobile-only" id="mobileMenuBtn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="globalSearch" placeholder="Search orders, customers, restaurants...">
+                </div>
+
+                <div class="top-actions">
+
+                    <button class="icon-btn" id="themeBtn" title="Toggle Theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+
+                    <button class="icon-btn" id="notificationBell" title="Notifications">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="dot"></span>
+                    </button>
+
+                    <select class="language-select" id="languageSelect" title="Change Language">
+                        <option value="en">English</option>
+                        <option value="te">తెలుగు</option>
+                        <option value="hi">हिन्दी</option>
+                        <option value="ta">தமிழ்</option>
+                    </select>
+
+                    <label class="profile-uploader" id="profileUploader" title="Change Profile Picture">
+                        <img id="profileImage" alt="Admin Profile">
+                        <span>AK</span>
+                        <small><i class="fa-solid fa-camera"></i></small>
+                        <input type="file" id="profileInput" accept="image/*" hidden>
+                    </label>
+
+                    <button class="icon-btn" id="logoutBtn" title="Logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+
+                </div>
+
+            </header>
+
+            <!-- CONTENT -->
+
+            <section class="content">
+
+                <div class="page-header">
+
+                    <div>
+                        <h1 id="pageTitle">Master Dashboard</h1>
+                        <p id="pageSubtitle">
+                            Complete enterprise view of customers, restaurants, delivery, orders and revenue.
+                        </p>
+                    </div>
+
+                    <div class="page-actions">
+                        <button class="btn" id="filterBtn" data-action="filter">
+                            <i class="fa-solid fa-filter"></i>
+                            Filters
+                        </button>
+
+                        <button class="btn primary" id="exportBtn" data-action="export">
+                            <i class="fa-solid fa-file-export"></i>
+                            Export
+                        </button>
+                    </div>
+
+                </div>
+
+                <div id="pageContent"></div>
+
+            </section>
+
+        </main>
+
+    </section>
+
+
+
+    <!-- DOCUMENT PREVIEW MODAL -->
+    <div class="doc-modal" id="docModal">
+        <div class="doc-box">
+            <div class="doc-head">
+                <div>
+                    <h3 id="docTitle">Document Preview</h3>
+                    <p class="muted" id="docSubtitle">Verify details before approval.</p>
+                </div>
+                <button class="icon-btn" id="closeDocModal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="doc-body" id="docBody"></div>
+        </div>
+    </div>
+
+
+    <!-- ACTION MODAL FOR FILTERS, ADD NEW, CHAT -->
+    <div class="action-modal" id="actionModal">
+        <div class="action-box">
+            <div class="action-head">
+                <div>
+                    <h3 id="actionTitle">Action</h3>
+                    <p class="muted" id="actionSubtitle">Complete the selected operation.</p>
+                </div>
+                <button class="icon-btn" id="closeActionModal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="action-body" id="actionBody"></div>
+        </div>
+    </div>
+
+    <div class="toast" id="toastBox">Done</div>
+
+
+    <script>
+        const $ = (selector) => document.querySelector(selector);
+        const $$ = (selector) => document.querySelectorAll(selector);
+
+        const demo = {
+            customers: [
+                { id: "C101", name: "Rahul Varma", city: "Vijayawada", orders: 42, points: 1200, tier: "Gold", status: "Active" },
+                { id: "C102", name: "Priya Reddy", city: "Kadapa", orders: 18, points: 850, tier: "Silver", status: "Active" },
+                { id: "C103", name: "Arjun Sai", city: "Tirupati", orders: 9, points: 300, tier: "Bronze", status: "Inactive" },
+                { id: "C104", name: "Meghana", city: "Guntur", orders: 31, points: 1600, tier: "Platinum", status: "Active" }
+            ],
+
+            restaurants: [
+                { id: "R201", name: "Andhra Spice", owner: "Ravi Kumar", city: "Vijayawada", rating: 4.8, revenue: 185000,
+                    status: "Approved" },
+                { id: "R202", name: "Rayalaseema Biryani", owner: "Kiran Reddy", city: "Kadapa", rating: 4.5, revenue: 142000,
+                    status: "Pending" },
+                { id: "R203", name: "Coastal Tiffins", owner: "Suresh", city: "Vizag", rating: 4.7, revenue: 196000,
+                    status: "Approved" },
+                { id: "R204", name: "Madras Meals", owner: "Anil", city: "Tirupati", rating: 4.3, revenue: 96000,
+                    status: "Rejected" }
+            ],
+
+            partners: [
+                { id: "D301", name: "Manoj", vehicle: "AP39AB4587", city: "Vijayawada", rating: 4.8, deliveries: 420,
+                    status: "Online" },
+                { id: "D302", name: "Akash", vehicle: "AP04XY2231", city: "Kadapa", rating: 4.5, deliveries: 312,
+                    status: "Pending" },
+                { id: "D303", name: "Sai Kumar", vehicle: "AP31KL9988", city: "Vizag", rating: 4.9, deliveries: 512,
+                    status: "Online" },
+                { id: "D304", name: "Ramesh", vehicle: "AP16GH1200", city: "Guntur", rating: 4.2, deliveries: 180,
+                    status: "Offline" }
+            ],
+
+            foods: [
+                { name: "Chicken Biryani", category: "Biryani", restaurant: "Rayalaseema Biryani", price: 249, orders: 1240,
+                    status: "Live" },
+                { name: "Paneer Dosa", category: "Tiffins", restaurant: "Coastal Tiffins", price: 120, orders: 870,
+                    status: "Live" },
+                { name: "Andhra Meals", category: "Meals", restaurant: "Andhra Spice", price: 180, orders: 960,
+                    status: "Live" },
+                { name: "Veg Burger", category: "Fast Food", restaurant: "Mad Foods Kitchen", price: 99, orders: 740,
+                    status: "Paused" }
+            ],
+
+            orders: [
+                { id: "ORD-48201", customer: "Rahul Varma", restaurant: "Andhra Spice", amount: 450, status: "Delivered",
+                    payment: "Paid" },
+                { id: "ORD-48202", customer: "Priya Reddy", restaurant: "Coastal Tiffins", amount: 280, status: "Preparing",
+                    payment: "Paid" },
+                { id: "ORD-48203", customer: "Arjun Sai", restaurant: "Rayalaseema Biryani", amount: 520,
+                    status: "Out for Delivery", payment: "COD" },
+                { id: "ORD-48204", customer: "Meghana", restaurant: "Madras Meals", amount: 360, status: "Cancelled",
+                    payment: "Refunded" }
+            ],
+
+            payments: [
+                { txn: "TXN-9001", order: "ORD-48201", method: "UPI", amount: 450, status: "Success" },
+                { txn: "TXN-9002", order: "ORD-48202", method: "Card", amount: 280, status: "Success" },
+                { txn: "TXN-9003", order: "ORD-48203", method: "COD", amount: 520, status: "Pending" },
+                { txn: "TXN-9004", order: "ORD-48204", method: "Wallet", amount: 360, status: "Refunded" }
+            ],
+
+            reviews: [
+                { user: "Rahul", restaurant: "Andhra Spice", rating: 5, review: "Excellent food", status: "Published" },
+                { user: "Priya", restaurant: "Coastal Tiffins", rating: 4, review: "Good packaging", status: "Published" },
+                { user: "Arjun", restaurant: "Rayalaseema Biryani", rating: 2, review: "Late delivery", status: "Review" }
+            ],
+
+            coupons: [
+                { code: "MADIPL50", type: "IPL Offer", discount: "50%", used: 340, status: "Active" },
+                { code: "NEWUSER120", type: "New User", discount: "₹120", used: 980, status: "Active" },
+                { code: "FESTIVE25", type: "Festival", discount: "25%", used: 210, status: "Expired" }
+            ],
+
+            logs: [
+                { time: "10:22 AM", user: "Admin", action: "Approved restaurant Andhra Spice" },
+                { time: "11:10 AM", user: "Support", action: "Resolved delivery complaint" },
+                { time: "12:02 PM", user: "Finance", action: "Exported payment report" }
+            ],
+
+            notifications: [
+                { id: "N001", title: "New Restaurant Added", message: "Andhra Spice has joined the platform", status: "Sent" },
+                { id: "N002", title: "Order Alert", message: "High volume orders detected in Vijayawada", status: "Draft" },
+                { id: "N003", title: "Promotion", message: "Weekend biryani offer launched", status: "Sent" }
+            ],
+
+            cmsItems: [
+                { id: "CMS01", title: "Homepage Banner", type: "Banner", status: "Published", lastEdited: "2 hours ago" },
+                { id: "CMS02", title: "Restaurant Listing", type: "Page", status: "Draft", lastEdited: "1 day ago" },
+                { id: "CMS03", title: "Help Center FAQ", type: "Article", status: "Published", lastEdited: "3 days ago" }
+            ]
+        };
+
+        function saveDemoData() {
+            if (!localStorage.getItem("madFoodsDemo")) {
+                localStorage.setItem("madFoodsDemo", JSON.stringify(demo));
+            }
+        }
+
+        function getLoginCustomerData() {
+            const users = JSON.parse(localStorage.getItem("fv_users") || "[]");
+            return users
+                .filter(user => String(user.role || "").toLowerCase() === "customer")
+                .map((user, index) => ({
+                    id: user.id || `C${String(Date.now()).slice(-5)}${String(index + 1).padStart(2, "0")}`,
+                    name: user.name || user.email || user.phone || "Customer",
+                    city: (user.address || "").split(",")[0].trim() || "Unknown",
+                    orders: user.orders || 0,
+                    points: user.points || 0,
+                    tier: user.tier || "Bronze",
+                    status: user.status || "Active"
+                }));
+        }
+
+        function mergeCustomerData(customers = []) {
+            const loginCustomers = getLoginCustomerData();
+            const merged = [...customers];
+            const existingKeys = new Set(customers.map(item => (item.name || "").toLowerCase()));
+
+            loginCustomers.forEach(customer => {
+                const key = (customer.name || "").toLowerCase();
+                if (!existingKeys.has(key)) {
+                    merged.push(customer);
+                    existingKeys.add(key);
+                }
+            });
+
+            return merged;
+        }
+
+        function getData() {
+            const stored = JSON.parse(localStorage.getItem("madFoodsDemo")) || demo;
+            stored.customers = mergeCustomerData(stored.customers || []);
+            return stored;
+        }
+
+        saveDemoData();
+
+        let data = getData();
+
+        const pages = {
+            dashboard: {
+                title: "Master Dashboard",
+                subtitle: "Complete enterprise overview of the Mad Foods delivery platform.",
+                render: renderDashboard
+            },
+            customers: {
+                title: "Customer Management",
+                subtitle: "View customers, loyalty levels, points and activity.",
+                render: () => {
+                    data = getData();
+                    tablePage("Customers", data.customers, ["id", "name", "city", "orders", "points", "tier",
+                        "status"
+                    ]);
+                }
+            },
+            restaurants: {
+                title: "Restaurant Management",
+                subtitle: "Approve, monitor and manage restaurants.",
+                render: renderRestaurantApprovals
+            },
+            partners: {
+                title: "Delivery Partner Management",
+                subtitle: "Manage delivery partners, verification and performance.",
+                render: renderPartnerApprovals
+            },
+            catalog: {
+                title: "Food Catalog Management",
+                subtitle: "Manage food items, categories, pricing and availability.",
+                render: () => tablePage("Food Catalog", data.foods, ["name", "category", "restaurant", "price", "orders",
+                    "status"
+                ])
+            },
+            orders: {
+                title: "Orders Management",
+                subtitle: "Track placed, preparing, delivered and cancelled orders.",
+                render: () => tablePage("Orders", data.orders, ["id", "customer", "restaurant", "amount", "status",
+                    "payment"
+                ])
+            },
+            payments: {
+                title: "Payments Management",
+                subtitle: "Track payments, refunds and commissions.",
+                render: () => tablePage("Payments", data.payments, ["txn", "order", "method", "amount", "status"])
+            },
+            reviews: {
+                title: "Reviews & Ratings Moderation",
+                subtitle: "Moderate customer reviews and restaurant ratings.",
+                render: () => tablePage("Reviews", data.reviews, ["user", "restaurant", "rating", "review", "status"])
+            },
+            coupons: {
+                title: "Coupon Management",
+                subtitle: "Create and monitor offers, campaigns and coupon usage.",
+                render: () => tablePage("Coupons", data.coupons, ["code", "type", "discount", "used", "status"])
+            },
+            analytics: {
+                title: "Revenue Analytics",
+                subtitle: "Revenue charts, order trends, user growth and performance.",
+                render: renderAnalytics
+            },
+            bi: {
+                title: "Business Intelligence Dashboard",
+                subtitle: "Premium insights for business decisions.",
+                render: renderBI
+            },
+            monitor: {
+                title: "Real-Time Order Monitoring",
+                subtitle: "Monitor active orders in real time.",
+                render: () => tablePage("Live Orders", data.orders, ["id", "customer", "restaurant", "amount", "status",
+                    "payment"
+                ])
+            },
+            tracking: {
+                title: "Live Delivery Tracking",
+                subtitle: "Track delivery partner status and route progress.",
+                render: renderTracking
+            },
+            logs: {
+                title: "User Activity Logs",
+                subtitle: "Audit admin and platform activity.",
+                render: () => tablePage("Activity Logs", data.logs, ["time", "user", "action"])
+            },
+            notifications: {
+                title: "Notifications Management",
+                subtitle: "Create and manage push notifications.",
+                render: renderNotifications
+            },
+            cms: {
+                title: "CMS Management",
+                subtitle: "Manage banners, homepage content and app pages.",
+                render: renderCMS
+            },
+            reports: {
+                title: "Reports Center",
+                subtitle: "Download operational and finance reports.",
+                render: renderReports
+            },
+            settings: {
+                title: "System Settings",
+                subtitle: "Manage platform settings, tax, support and security.",
+                render: renderSettings
+            },
+            roles: {
+                title: "Role & Permission Management",
+                subtitle: "Create admin roles and assign permissions.",
+                render: renderRoles
+            },
+            support: {
+                title: "Support Center",
+                subtitle: "Receive calls, live chats and restaurant complaints.",
+                render: renderSupportCenter
+            }
+        };
+
+        function metricCard(label, value, icon, type = "brand", delta = "+12%") {
+            return `
+        <div class="kpi ${type}">
+            <div class="kpi-label">${label}</div>
+            <div class="kpi-value">${value}</div>
+            <div class="kpi-delta up">▲ ${delta}</div>
+            <div class="kpi-icon">${icon}</div>
+        </div>
+    `;
+        }
+
+        function renderDashboard() {
+            const revenue = data.orders.reduce((sum, order) => sum + Number(order.amount || 0), 0);
+
+            $("#pageContent").innerHTML = `
+        <div class="kpi-grid">
+            ${metricCard("Total Customers", data.customers.length, "👥", "info")}
+            ${metricCard("Total Restaurants", data.restaurants.length, "🏪", "brand")}
+            ${metricCard("Delivery Partners", data.partners.length, "🛵", "success")}
+            ${metricCard("Total Orders", data.orders.length, "📦", "warning")}
+            ${metricCard("Revenue", "₹" + revenue.toLocaleString("en-IN"), "💰", "brand")}
+            ${metricCard("Growth Rate", "27.8%", "📈", "success")}
+            ${metricCard("Popular Foods", "Biryani", "🍱", "warning")}
+            ${metricCard("Top Rated Restaurants", "4.8 ★", "⭐", "info")}
+        </div>
+
+        <div class="grid cols-12">
+            <div class="card col-span-8">
+                <div class="card-head">
+                    <div>
+                        <div class="card-title">Revenue Charts</div>
+                        <div class="card-sub">Monthly revenue performance</div>
+                    </div>
+                </div>
+                <div class="chart-box">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card col-span-4">
+                <div class="card-head">
+                    <div>
+                        <div class="card-title">Delivery Performance</div>
+                        <div class="card-sub">Partner success overview</div>
+                    </div>
+                </div>
+                <div class="chart-box">
+                    <canvas id="deliveryChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card col-span-6">
+                <div class="card-head">
+                    <div>
+                        <div class="card-title">Top Rated Restaurants</div>
+                        <div class="card-sub">Best performing partners</div>
+                    </div>
+                </div>
+                ${simpleTable(data.restaurants, ["name", "city", "rating", "status"])}
+            </div>
+
+            <div class="card col-span-6">
+                <div class="card-head">
+                    <div>
+                        <div class="card-title">Real-Time Order Monitoring</div>
+                        <div class="card-sub">Latest live orders</div>
+                    </div>
+                </div>
+                <div class="live-list">
+                    ${data.orders.map(order => `
+                        <div class="live-item">
+                            <div>
+                                <b>${order.id}</b>
+                                <div class="tiny muted">${order.restaurant} • ${order.customer}</div>
+                            </div>
+                            <span class="badge ${badgeClass(order.status)}">${order.status}</span>
+                        </div>
+                    `).join("")}
+                </div>
+            </div>
+        </div>
+    `;
+
+            drawCharts();
+        }
+
+        function renderAnalytics() {
+            $("#pageContent").innerHTML = `
+        <div class="grid cols-12">
+            <div class="card col-span-6">
+                <div class="card-head">
+                    <div>
+                        <div class="card-title">Order Trends</div>
+                        <div class="card-sub">Weekly order movement</div>
+                    </div>
+                </div>
+                <div class="chart-box">
+                    <canvas id="ordersChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card col-span-6">
+                <div class="card-head">
+                    <div>
+                        <div class="card-title">User Growth</div>
+                        <div class="card-sub">Customer acquisition</div>
+                    </div>
+                </div>
+                <div class="chart-box">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card col-span-6">
+                <div class="card-head">
+                    <div>
+                        <div class="card-title">Geographic Heatmap</div>
+                        <div class="card-sub">Area-wise order density</div>
+                    </div>
+                </div>
+                <div class="heatmap">
+                    <div style="--size:90%">Vijayawada ██████████ 90%</div>
+                    <div style="--size:72%">Kadapa ████████░░ 72%</div>
+                    <div style="--size:65%">Vizag ██████░░░░ 65%</div>
+                    <div style="--size:48%">Tirupati ████░░░░░░ 48%</div>
+                </div>
+            </div>
+
+            <div class="card col-span-6">
+                <div class="card-head">
+                    <div>
+                        <div class="card-title">Restaurant Performance</div>
+                        <div class="card-sub">Revenue by restaurant</div>
+                    </div>
+                </div>
+                ${simpleTable(data.restaurants, ["name", "revenue", "rating", "status"])}
+            </div>
+        </div>
+    `;
+
+            new Chart($("#ordersChart"), {
+                type: "line",
+                data: chartData(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], [120, 170, 140, 220, 260, 310, 390],
+                    "Orders")
+            });
+
+            new Chart($("#growthChart"), {
+                type: "bar",
+                data: chartData(["Jan", "Feb", "Mar", "Apr", "May", "Jun"], [200, 360, 520, 700, 920, 1200], "Users")
+            });
+        }
+
+        function renderBI() {
+            $("#pageContent").innerHTML = `
+        <div class="kpi-grid">
+            ${metricCard("Best Area", "Vijayawada", "📍", "brand", "+31%")}
+            ${metricCard("Peak Hour", "8 PM", "⏰", "warning", "+18%")}
+            ${metricCard("Retention", "72%", "♻️", "success", "+9%")}
+            ${metricCard("Risk Orders", "14", "⚠️", "warning", "-4%")}
+        </div>
+
+        <div class="grid cols-2">
+            <div class="card">
+                <div class="card-title">AI Business Recommendations</div>
+                <div class="live-list">
+                    <div class="live-item">Launch weekend biryani coupon in Kadapa <span class="badge brand">High ROI</span></div>
+                    <div class="live-item">Add 18 partners near Vijayawada city center <span class="badge warning">Demand</span></div>
+                    <div class="live-item">Promote breakfast items in Vizag <span class="badge info">Growth</span></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Operational Health</div>
+                <div class="chart-box sm">
+                    <canvas id="healthChart"></canvas>
+                </div>
+            </div>
+        </div>
+    `;
+
+            new Chart($("#healthChart"), {
+                type: "doughnut",
+                data: {
+                    labels: ["Stable", "Warning", "Risk"],
+                    datasets: [{
+                        data: [72, 20, 8],
+                        backgroundColor: ["#22c55e", "#f59e0b", "#ef4444"]
+                    }]
+                }
+            });
+        }
+
+        function renderTracking() {
+            $("#pageContent").innerHTML = `
+        <div class="grid cols-2">
+            <div class="card">
+                <div class="card-head">
+                    <div>
+                        <div class="card-title">Live Delivery Map Preview</div>
+                        <div class="card-sub">Real-time partner locations</div>
+                    </div>
+                </div>
+                <div class="map-demo">
+                    <span class="pin p1">🛵</span>
+                    <span class="pin p2">🛵</span>
+                    <span class="pin p3">📦</span>
+                    <span class="pin p4">🏪</span>
+                </div>
+                <div style="display:flex;gap:16px;margin-top:10px;flex-wrap:wrap;">
+                    <span><span style="color:var(--success)">●</span> Active: 2 partners</span>
+                    <span><span style="color:var(--warning)">●</span> On delivery: 1</span>
+                    <span><span style="color:var(--info)">●</span> Restaurant: 1</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <div>
+                        <div class="card-title">Active Delivery Partners</div>
+                        <div class="card-sub">Current status overview</div>
+                    </div>
+                </div>
+                ${simpleTable(data.partners, ["name", "city", "deliveries", "status"])}
+            </div>
+        </div>
+    `;
+        }
+
+        function renderNotifications() {
+            const notifs = data.notifications || [];
+            $("#pageContent").innerHTML = `
+                <div class="grid cols-2">
+                    <div class="card">
+                        <div class="card-title">Create Notification</div>
+                        <div class="form-grid">
+                            <input id="notifTitle" placeholder="Notification title">
+                            <select id="notifTarget">
+                                <option value="All Users">All Users</option>
+                                <option value="Restaurants">Restaurants</option>
+                                <option value="Delivery Partners">Delivery Partners</option>
+                                <option value="Customers">Customers</option>
+                            </select>
+                            <textarea id="notifMessage" placeholder="Message" rows="3"></textarea>
+                            <button class="btn primary" id="sendNotifBtn">Send Notification</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Recent Notifications</div>
+                        ${notifs.length ? simpleTable(notifs, ["title", "message", "status"]) : '<p class="muted">No notifications yet</p>'}
+                    </div>
+                </div>
+            `;
+
+            // Make Send Notification work
+            const sendBtn = document.getElementById("sendNotifBtn");
+            if (sendBtn) {
+                sendBtn.addEventListener("click", function() {
+                    const title = document.getElementById("notifTitle").value.trim();
+                    const message = document.getElementById("notifMessage").value.trim();
+                    if (!title || !message) {
+                        showToast("Please fill in title and message");
+                        return;
+                    }
+                    const newNotif = {
+                        id: "N" + String(Date.now()).slice(-4),
+                        title: title,
+                        message: message,
+                        status: "Sent"
+                    };
+                    if (!data.notifications) data.notifications = [];
+                    data.notifications.unshift(newNotif);
+                    localStorage.setItem("madFoodsDemo", JSON.stringify(data));
+                    showToast("Notification sent successfully!");
+                    renderNotifications();
+                });
+            }
+        }
+
+        function renderCMS() {
+            const cmsItems = data.cmsItems || [];
+            $("#pageContent").innerHTML = `
+                <div class="grid cols-3">
+                    <div class="card">
+                        <div class="card-title">Homepage Banner</div>
+                        <p class="muted">Manage festival banners and offers.</p>
+                        <button class="btn primary cms-edit-btn" data-id="homepage">Edit</button>
+                        <button class="btn success cms-publish-btn" data-id="homepage">Publish</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Restaurant Page</div>
+                        <p class="muted">Control app restaurant listing content.</p>
+                        <button class="btn primary cms-edit-btn" data-id="restaurants">Edit</button>
+                        <button class="btn success cms-publish-btn" data-id="restaurants">Publish</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Help Center</div>
+                        <p class="muted">Update support articles and FAQs.</p>
+                        <button class="btn primary cms-edit-btn" data-id="help">Edit</button>
+                        <button class="btn success cms-publish-btn" data-id="help">Publish</button>
+                    </div>
+                </div>
+                <div class="card" style="margin-top:16px;">
+                    <div class="card-head">
+                        <div>
+                            <div class="card-title">CMS Items</div>
+                            <div class="card-sub">All content items</div>
+                        </div>
+                        <button class="btn primary" id="addCmsBtn">Add New</button>
+                    </div>
+                    ${cmsItems.length ? simpleTable(cmsItems, ["title", "type", "status", "lastEdited"]) : '<p class="muted">No CMS items</p>'}
+                </div>
+            `;
+
+            // CMS Edit buttons
+            document.querySelectorAll(".cms-edit-btn").forEach(btn => {
+                btn.addEventListener("click", function() {
+                    const id = this.dataset.id;
+                    showToast(`Editing ${id} content... (Demo)`);
+                });
+            });
+
+            document.querySelectorAll(".cms-publish-btn").forEach(btn => {
+                btn.addEventListener("click", function() {
+                    const id = this.dataset.id;
+                    showToast(`${id} published successfully!`);
+                });
+            });
+
+            // Add CMS button
+            const addBtn = document.getElementById("addCmsBtn");
+            if (addBtn) {
+                addBtn.addEventListener("click", function() {
+                    openActionModal("Add CMS Item", "Create new content item", `
+                        <div class="form-grid">
+                            <input id="cmsTitle" placeholder="Content title">
+                            <select id="cmsType">
+                                <option value="Banner">Banner</option>
+                                <option value="Page">Page</option>
+                                <option value="Article">Article</option>
+                            </select>
+                            <button class="btn primary" id="saveCmsBtn">Save Item</button>
+                        </div>
+                    `);
+                    const saveCms = document.getElementById("saveCmsBtn");
+                    if (saveCms) {
+                        saveCms.addEventListener("click", function() {
+                            const title = document.getElementById("cmsTitle").value.trim();
+                            const type = document.getElementById("cmsType").value;
+                            if (!title) {
+                                showToast("Please enter a title");
+                                return;
+                            }
+                            if (!data.cmsItems) data.cmsItems = [];
+                            data.cmsItems.push({
+                                id: "CMS" + String(Date.now()).slice(-4),
+                                title: title,
+                                type: type,
+                                status: "Draft",
+                                lastEdited: "Just now"
+                            });
+                            localStorage.setItem("madFoodsDemo", JSON.stringify(data));
+                            closeActionModal();
+                            showToast("CMS item added!");
+                            renderCMS();
+                        });
+                    }
+                });
+            }
+        }
+
+        function renderReports() {
+            $("#pageContent").innerHTML = `
+                <div class="grid cols-3">
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <div class="card-title">Daily Report</div>
+                                <div class="card-sub">Orders, revenue and support summary.</div>
+                            </div>
+                        </div>
+                        <button class="btn primary report-download-btn" data-report="Daily Report">Download</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <div class="card-title">Revenue Report</div>
+                                <div class="card-sub">Finance and commission details.</div>
+                            </div>
+                        </div>
+                        <button class="btn primary report-download-btn" data-report="Revenue Report">Download</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <div class="card-title">Partner Report</div>
+                                <div class="card-sub">Delivery performance details.</div>
+                            </div>
+                        </div>
+                        <button class="btn primary report-download-btn" data-report="Partner Report">Download</button>
+                    </div>
+                </div>
+                <div class="card" style="margin-top:16px;">
+                    <div class="card-head">
+                        <div>
+                            <div class="card-title">Generate Custom Report</div>
+                            <div class="card-sub">Select date range and modules</div>
+                        </div>
+                    </div>
+                    <div class="form-grid" style="grid-template-columns: 1fr 1fr auto;">
+                        <input type="date" id="reportFrom" value="2024-01-01">
+                        <input type="date" id="reportTo" value="2024-12-31">
+                        <button class="btn primary" id="generateReportBtn">Generate</button>
+                    </div>
+                </div>
+            `;
+
+            document.querySelectorAll(".report-download-btn").forEach(btn => {
+                btn.addEventListener("click", function() {
+                    const reportName = this.dataset.report;
+                    const revenue = data.orders.reduce((sum, order) => sum + Number(order.amount || 0), 0);
+                    const content =
+                        `MAD FOODS ${reportName.toUpperCase()}\n\nTotal Customers: ${data.customers.length}\nTotal Restaurants: ${data.restaurants.length}\nDelivery Partners: ${data.partners.length}\nTotal Orders: ${data.orders.length}\nRevenue: ₹${revenue.toLocaleString("en-IN")}\nGenerated: ${new Date().toLocaleString()}\n`;
+                    downloadTextFile(`madfoods-${reportName.toLowerCase().replaceAll(" ", "-")}.txt`, content);
+                    showToast(`${reportName} downloaded!`);
+                });
+            });
+
+            const genBtn = document.getElementById("generateReportBtn");
+            if (genBtn) {
+                genBtn.addEventListener("click", function() {
+                    const from = document.getElementById("reportFrom").value;
+                    const to = document.getElementById("reportTo").value;
+                    const revenue = data.orders.reduce((sum, order) => sum + Number(order.amount || 0), 0);
+                    const content =
+                        `MAD FOODS CUSTOM REPORT\nPeriod: ${from} to ${to}\n\nTotal Customers: ${data.customers.length}\nTotal Restaurants: ${data.restaurants.length}\nDelivery Partners: ${data.partners.length}\nTotal Orders: ${data.orders.length}\nRevenue: ₹${revenue.toLocaleString("en-IN")}\nGenerated: ${new Date().toLocaleString()}\n`;
+                    downloadTextFile(`madfoods-custom-report-${from}-to-${to}.txt`, content);
+                    showToast("Custom report generated!");
+                });
+            }
+        }
+
+        function renderSettings() {
+            $("#pageContent").innerHTML = `
+                <div class="grid cols-2">
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <div class="card-title">Platform Settings</div>
+                                <div class="card-sub">Tax, delivery radius, commission</div>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div><label>Tax Rate (%)</label><input id="taxRate" value="18" type="number"></div>
+                            <div><label>Delivery Radius (km)</label><input id="deliveryRadius" value="10" type="number"></div>
+                            <div><label>Commission (%)</label><input id="commission" value="15" type="number"></div>
+                            <button class="btn primary" id="saveSettingsBtn">Save Settings</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <div class="card-title">Theme & Appearance</div>
+                                <div class="card-sub">Dark and light mode available</div>
+                            </div>
+                        </div>
+                        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;">
+                            <button class="btn" id="themeDarkBtn">🌙 Dark</button>
+                            <button class="btn" id="themeLightBtn">☀️ Light</button>
+                            <button class="btn" id="themeSystemBtn">🔄 System</button>
+                        </div>
+                        <div style="margin-top:16px;">
+                            <div class="card-title" style="font-size:14px;">Language</div>
+                            <div class="card-sub">Change interface language</div>
+                            <select class="language-select" id="settingsLanguage" style="margin-top:8px;width:100%;">
+                                <option value="en">English</option>
+                                <option value="te">తెలుగు</option>
+                                <option value="hi">हिन्दी</option>
+                                <option value="ta">தமிழ்</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="card" style="margin-top:16px;">
+                    <div class="card-head">
+                        <div>
+                            <div class="card-title">Security</div>
+                            <div class="card-sub">Admin session and access control</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                        <button class="btn warning" id="changePasswordBtn">Change Password</button>
+                        <button class="btn danger" id="logoutAllBtn">Logout All Sessions</button>
+                        <button class="btn" id="exportDataBtn">Export All Data</button>
+                    </div>
+                </div>
+            `;
+
+            // Save Settings
+            document.getElementById("saveSettingsBtn")?.addEventListener("click", function() {
+                const tax = document.getElementById("taxRate").value;
+                const radius = document.getElementById("deliveryRadius").value;
+                const commission = document.getElementById("commission").value;
+                showToast(`Settings saved! Tax: ${tax}%, Radius: ${radius}km, Commission: ${commission}%`);
+            });
+
+            // Theme buttons
+            document.getElementById("themeDarkBtn")?.addEventListener("click", function() {
+                document.documentElement.setAttribute("data-theme", "dark");
+                showToast("Dark theme applied");
+            });
+            document.getElementById("themeLightBtn")?.addEventListener("click", function() {
+                document.documentElement.setAttribute("data-theme", "light");
+                showToast("Light theme applied");
+            });
+            document.getElementById("themeSystemBtn")?.addEventListener("click", function() {
+                const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+                document.documentElement.setAttribute("data-theme", prefersDark ? "dark" : "light");
+                showToast("System theme applied");
+            });
+
+            // Settings language
+            document.getElementById("settingsLanguage")?.addEventListener("change", function() {
+                const select = document.getElementById("languageSelect");
+                if (select) select.value = this.value;
+                localStorage.setItem("madFoodsLanguage", this.value);
+                applyLanguage(this.value);
+                showToast(`Language changed to ${this.options[this.selectedIndex].text}`);
+            });
+
+            // Security buttons
+            document.getElementById("changePasswordBtn")?.addEventListener("click", function() {
+                openActionModal("Change Password", "Update your admin password", `
+                    <div class="form-grid">
+                        <input type="password" placeholder="Current password">
+                        <input type="password" placeholder="New password">
+                        <input type="password" placeholder="Confirm new password">
+                        <button class="btn primary" id="changePwdConfirmBtn">Update Password</button>
+                    </div>
+                `);
+                document.getElementById("changePwdConfirmBtn")?.addEventListener("click", function() {
+                    closeActionModal();
+                    showToast("Password updated successfully!");
+                });
+            });
+
+            document.getElementById("logoutAllBtn")?.addEventListener("click", function() {
+                if (confirm("Are you sure you want to logout all sessions?")) {
+                    showToast("All sessions logged out!");
+                }
+            });
+
+            document.getElementById("exportDataBtn")?.addEventListener("click", function() {
+                const content = JSON.stringify(data, null, 2);
+                downloadTextFile("madfoods-full-export.json", content);
+                showToast("All data exported!");
+            });
+        }
+
+        function renderRoles() {
+            const roles = [
+                { role: "Super Admin", permission: "Full Access", users: 2 },
+                { role: "Support Manager", permission: "Tickets + Customers", users: 6 },
+                { role: "Finance Admin", permission: "Payments + Reports", users: 3 },
+                { role: "Restaurant Manager", permission: "Restaurant Approval", users: 4 }
+            ];
+            $("#pageContent").innerHTML = `
+                <div class="table-wrap">
+                    <div class="table-controls">
+                        <div class="search">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input placeholder="Search roles...">
+                        </div>
+                        <button class="btn primary" id="addRoleBtn">Add Role</button>
+                    </div>
+                    ${simpleTable(roles, ["role", "permission", "users"])}
+                </div>
+                <div class="card" style="margin-top:16px;">
+                    <div class="card-head">
+                        <div>
+                            <div class="card-title">Permission Matrix</div>
+                            <div class="card-sub">Role-based access control</div>
+                        </div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;">
+                        <div class="support-card">✅ Manage Users <span class="badge success">All</span></div>
+                        <div class="support-card">✅ Manage Restaurants <span class="badge success">All</span></div>
+                        <div class="support-card">✅ View Reports <span class="badge warning">Finance+</span></div>
+                        <div class="support-card">✅ Manage Payments <span class="badge warning">Finance+</span></div>
+                        <div class="support-card">✅ Support Tickets <span class="badge info">Support+</span></div>
+                        <div class="support-card">✅ System Settings <span class="badge danger">Admin</span></div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById("addRoleBtn")?.addEventListener("click", function() {
+                openActionModal("Add New Role", "Create a new admin role", `
+                    <div class="form-grid">
+                        <input id="roleName" placeholder="Role name">
+                        <select id="rolePermissions">
+                            <option value="Full Access">Full Access</option>
+                            <option value="Tickets + Customers">Tickets + Customers</option>
+                            <option value="Payments + Reports">Payments + Reports</option>
+                            <option value="Restaurant Approval">Restaurant Approval</option>
+                        </select>
+                        <button class="btn primary" id="saveRoleBtn">Create Role</button>
+                    </div>
+                `);
+                document.getElementById("saveRoleBtn")?.addEventListener("click", function() {
+                    const name = document.getElementById("roleName").value.trim();
+                    if (!name) {
+                        showToast("Please enter a role name");
+                        return;
+                    }
+                    closeActionModal();
+                    showToast(`Role "${name}" created successfully!`);
+                });
+            });
+        }
+
+        function renderSupportCenter() {
+            $("#pageContent").innerHTML = `
+                <div class="grid cols-2">
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <div class="card-title">📞 Incoming Support Calls</div>
+                                <div class="card-sub">Restaurant support hotline</div>
+                            </div>
+                            <span class="badge warning">3 Live</span>
+                        </div>
+                        <div class="live-list">
+                            ${[
+                                ["Andhra Spice", "Payment settlement issue"],
+                                ["Coastal Tiffins", "Order delay complaint"],
+                                ["Rayalaseema Biryani", "Menu approval help"]
+                            ].map(call => `
+                                <div class="support-card">
+                                    <div>
+                                        <b>${call[0]}</b>
+                                        <div class="tiny muted">${call[1]}</div>
+                                    </div>
+                                    <div class="support-actions">
+                                        <button class="btn success js-answer-call">Answer</button>
+                                        <button class="btn js-resolve-ticket">Resolve</button>
+                                    </div>
+                                </div>
+                            `).join("")}
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-head">
+                            <div>
+                                <div class="card-title">💬 Live Restaurant Chats</div>
+                                <div class="card-sub">Real-time support chats</div>
+                            </div>
+                            <span class="badge success">Online</span>
+                        </div>
+                        <div class="live-list">
+                            ${[
+                                ["Madras Meals", "Refund clarification"],
+                                ["Coastal Tiffins", "Need menu photo update"],
+                                ["Andhra Spice", "Coupon campaign support"]
+                            ].map(chat => `
+                                <div class="support-card">
+                                    <div>
+                                        <b>${chat[0]}</b>
+                                        <div class="tiny muted">${chat[1]}</div>
+                                    </div>
+                                    <button class="btn primary js-open-chat" data-restaurant="${chat[0]}" data-topic="${chat[1]}">Open Chat</button>
+                                </div>
+                            `).join("")}
+                        </div>
+                        <div id="chatPreview"></div>
+                    </div>
+                </div>
+                <div class="card" style="margin-top:16px;">
+                    <div class="card-head">
+                        <div>
+                            <div class="card-title">📋 Recent Support Tickets</div>
+                            <div class="card-sub">All open and resolved tickets</div>
+                        </div>
+                        <button class="btn primary" id="newTicketBtn">+ New Ticket</button>
+                    </div>
+                    ${simpleTable([
+                        { id: "T-001", restaurant: "Andhra Spice", issue: "Payment failed", status: "Open", priority: "High" },
+                        { id: "T-002", restaurant: "Coastal Tiffins", issue: "Delivery delay", status: "In Progress", priority: "Medium" },
+                        { id: "T-003", restaurant: "Rayalaseema Biryani", issue: "Menu update", status: "Resolved", priority: "Low" }
+                    ], ["id", "restaurant", "issue", "status", "priority"])}
+                </div>
+            `;
+
+            // New Ticket
+            document.getElementById("newTicketBtn")?.addEventListener("click", function() {
+                openActionModal("New Support Ticket", "Create a new ticket", `
+                    <div class="form-grid">
+                        <input id="ticketRestaurant" placeholder="Restaurant name">
+                        <input id="ticketIssue" placeholder="Issue summary">
+                        <select id="ticketPriority">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                            <option value="Urgent">Urgent</option>
+                        </select>
+                        <textarea id="ticketDesc" placeholder="Full description" rows="3"></textarea>
+                        <button class="btn primary" id="submitTicketBtn">Submit Ticket</button>
+                    </div>
+                `);
+                document.getElementById("submitTicketBtn")?.addEventListener("click", function() {
+                    const restaurant = document.getElementById("ticketRestaurant").value.trim();
+                    if (!restaurant) {
+                        showToast("Please enter restaurant name");
+                        return;
+                    }
+                    closeActionModal();
+                    showToast(`Ticket created for ${restaurant}!`);
+                });
+            });
+
+            // Chat and call buttons - using event delegation
+        }
+
+        function tablePage(title, rows, keys) {
+            $("#pageContent").innerHTML = `
+        <div class="table-wrap">
+            <div class="table-controls">
+                <div class="search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input placeholder="Search ${title.toLowerCase()}..." class="table-search-input">
+                </div>
+                <button class="btn" data-action="filter">Filters</button>
+                <button class="btn primary" data-action="add">Add New</button>
+            </div>
+            ${simpleTable(rows, keys)}
+        </div>
+    `;
+
+            // Table search functionality
+            const searchInput = document.querySelector(".table-search-input");
+            if (searchInput) {
+                searchInput.addEventListener("input", function() {
+                    const keyword = this.value.toLowerCase().trim();
+                    const rows = document.querySelectorAll(".table-wrap tbody tr");
+                    rows.forEach(row => {
+                        const text = row.textContent.toLowerCase();
+                        row.style.display = text.includes(keyword) ? "" : "none";
+                    });
+                });
+            }
+        }
+
+        function simpleTable(rows, keys) {
+            if (!rows || !rows.length) {
+                return `<p class="muted" style="padding:16px;">No data available</p>`;
+            }
+
+            return `
+        <table>
+            <thead>
+                <tr>
+                    ${keys.map(key => `<th>${formatTitle(key)}</th>`).join("")}
+                </tr>
+            </thead>
+            <tbody>
+                ${rows.map(row => `
+                    <tr>
+                        ${keys.map(key => `<td>${formatCell(row[key], key)}</td>`).join("")}
+                    </tr>
+                `).join("")}
+            </tbody>
+        </table>
+    `;
+        }
+
+        function formatCell(value, key) {
+            if (key === "status" || key === "payment") {
+                return `<span class="badge ${badgeClass(value)}">${value}</span>`;
+            }
+
+            if (key === "rating") {
+                return `⭐ ${value}`;
+            }
+
+            if (key === "revenue" || key === "amount" || key === "price") {
+                return "₹" + Number(value).toLocaleString("en-IN");
+            }
+
+            if (key === "message" && value && value.length > 30) {
+                return value.substring(0, 30) + "...";
+            }
+
+            return value;
+        }
+
+        function formatTitle(key) {
+            return key
+                .replace(/([A-Z])/g, " $1")
+                .replace(/^./, char => char.toUpperCase());
+        }
+
+        function badgeClass(value) {
+            value = String(value).toLowerCase();
+
+            if (["active", "approved", "delivered", "success", "paid", "published", "online", "live", "sent", "resolved"]
+                .includes(value)) {
+                return "success";
+            }
+
+            if (["pending", "preparing", "out for delivery", "cod", "review", "draft", "in progress"].includes(value)) {
+                return "warning";
+            }
+
+            if (["cancelled", "rejected", "refunded", "offline", "expired", "paused", "inactive"].includes(value)) {
+                return "danger";
+            }
+
+            return "info";
+        }
+
+        function chartData(labels, values, label) {
+            return {
+                labels,
+                datasets: [{
+                    label,
+                    data: values,
+                    borderColor: "#ff6a1a",
+                    backgroundColor: "rgba(255, 106, 26, 0.18)",
+                    tension: 0.4,
+                    fill: true
+                }]
+            };
+        }
+
+        function drawCharts() {
+            new Chart($("#revenueChart"), {
+                type: "line",
+                data: chartData(["Jan", "Feb", "Mar", "Apr", "May", "Jun"], [42000, 76000, 98000, 125000, 174000, 218000],
+                    "Revenue")
+            });
+
+            new Chart($("#deliveryChart"), {
+                type: "doughnut",
+                data: {
+                    labels: ["Delivered", "Delayed", "Cancelled"],
+                    datasets: [{
+                        data: [82, 12, 6],
+                        backgroundColor: ["#22c55e", "#f59e0b", "#ef4444"]
+                    }]
+                }
+            });
+        }
+
+        function loadPage(page) {
+            const pageConfig = pages[page];
+
+            if (pageConfig) {
+                $("#pageTitle").textContent = pageConfig.title;
+                $("#pageSubtitle").textContent = pageConfig.subtitle;
+                pageConfig.render();
+            }
+        }
+
+        function initNavigation() {
+            $$(".nav-link").forEach(link => {
+                link.addEventListener("click", () => {
+                    $$(".nav-link").forEach(item => item.classList.remove("active"));
+                    link.classList.add("active");
+                    loadPage(link.dataset.page);
+                    $("#sidebar").classList.remove("open");
+                });
+            });
+        }
+
+        function initAuth() {
+            $("#logoutBtn").addEventListener("click", () => {
+                if (confirm("Are you sure you want to logout?")) {
+                    localStorage.removeItem("madfood_token");
+                    localStorage.removeItem("madfood_user");
+                    localStorage.removeItem("mad_login_payload");
+                    window.location.href = "newlogin.html";
+                }
+            });
+        }
+
+        function applyTheme(theme) {
+            const html = document.documentElement;
+            const next = theme === "dark" ? "dark" : "light";
+            html.setAttribute("data-theme", next);
+            const icon = $("#themeBtn").querySelector("i");
+            if (icon) {
+                icon.className = next === "dark" ? "fa-solid fa-moon" : "fa-solid fa-sun";
+            }
+            localStorage.setItem("madFoodsTheme", next);
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem("madFoodsTheme");
+            const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+            const initialTheme = savedTheme || (prefersDark ? "dark" : "light");
+            applyTheme(initialTheme);
+
+            $("#themeBtn").addEventListener("click", () => {
+                const html = document.documentElement;
+                const current = html.getAttribute("data-theme");
+                const next = current === "dark" ? "light" : "dark";
+                applyTheme(next);
+                showToast(`${next.charAt(0).toUpperCase() + next.slice(1)} mode activated`);
+            });
+        }
+
+        function initMobile() {
+            $("#mobileMenuBtn").addEventListener("click", () => {
+                $("#sidebar").classList.toggle("open");
+            });
+        }
+
+        function normalizeApprovalData() {
+            let stored = getData();
+
+            // Load pending restaurant requests from localStorage
+            const pendingRestaurants = JSON.parse(localStorage.getItem('mad_pending_restaurants') || '[]');
+            
+            // Add pending restaurants to the list
+            if (pendingRestaurants.length > 0) {
+                stored.restaurants = [...pendingRestaurants, ...stored.restaurants];
+            }
+
+            stored.restaurants = stored.restaurants.map(item => ({
+                ...item,
+                documents: item.documents || {
+                    license: "FSSAI-AP-2026-" + item.id,
+                    gst: "GSTIN-37ABCDE" + item.id,
+                    ownerId: "Aadhaar verified",
+                    menu: "Menu and dish photos uploaded"
+                }
+            }));
+
+            stored.partners = stored.partners.map(item => ({
+                ...item,
+                documents: item.documents || {
+                    aadhaar: "Aadhaar verified",
+                    license: "DL-AP-2026-" + item.id,
+                    vehicleRC: item.vehicle + " RC uploaded",
+                    address: item.city + " address proof uploaded"
+                }
+            }));
+
+            localStorage.setItem("madFoodsDemo", JSON.stringify(stored));
+            return stored;
+        }
+
+        let appData = normalizeApprovalData();
+        Object.assign(data, appData);
+
+        /* ================= PROFILE PICTURE ================= */
+
+        function initProfileUpload() {
+            const input = $("#profileInput");
+            const img = $("#profileImage");
+            const box = $("#profileUploader");
+            const savedImage = localStorage.getItem("madFoodsAdminProfileImage");
+
+            if (savedImage) {
+                img.src = savedImage;
+                box.classList.add("has-image");
+            }
+
+            input.addEventListener("change", function() {
+                const file = this.files[0];
+
+                if (!file) {
+                    return;
+                }
+
+                const reader = new FileReader();
+
+                reader.onload = function(event) {
+                    img.src = event.target.result;
+                    box.classList.add("has-image");
+                    localStorage.setItem("madFoodsAdminProfileImage", event.target.result);
+                    showToast("Profile picture updated!");
+                };
+
+                reader.readAsDataURL(file);
+            });
+        }
+
+        /* ================= DOCUMENT PREVIEW ================= */
+
+        function openDocumentPreview(type, id) {
+            const source = type === "restaurant" ? data.restaurants : data.partners;
+            const item = source.find(row => row.id === id);
+
+            if (!item) {
+                return;
+            }
+
+            const docs = item.documents || {};
+
+            $("#docTitle").textContent = type === "restaurant" ?
+                item.name + " - Restaurant Documents" :
+                item.name + " - Delivery Partner Documents";
+
+            $("#docSubtitle").textContent = "Review the submitted profile and supporting documents before approving or declining the request.";
+
+            $("#docBody").innerHTML = `
+                <div class="doc-grid">
+                    ${Object.entries(docs).map(([key, value]) => `
+                        <div class="doc-card">
+                            <h4>${formatTitle(key)}</h4>
+                            <p>${value}</p>
+                            <p><strong>Status:</strong> Verified Demo Document</p>
+                        </div>
+                    `).join("")}
+                </div>
+                <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
+                    <button class="btn success js-status" data-type="${type}" data-id="${id}" data-status="Approved">
+                        Approve Request
+                    </button>
+                    <button class="btn danger js-status" data-type="${type}" data-id="${id}" data-status="Rejected">
+                        Decline Request
+                    </button>
+                </div>
+            `;
+
+            $("#docModal").classList.add("active");
+        }
+
+        function closeDocumentPreview() {
+            $("#docModal").classList.remove("active");
+        }
+
+        async function updateRequestStatus(type, id, status) {
+            const source = type === "restaurant" ? data.restaurants : data.partners;
+            const item = source?.find(row => row.id === id);
+
+            if (!item) return;
+
+            const backendStatus = String(status).toLowerCase() === "approved"
+                ? "approved"
+                : String(status).toLowerCase() === "rejected"
+                    ? "rejected"
+                    : "pending";
+
+            try {
+                if (type === "restaurant" && localStorage.getItem("madfood_token")) {
+                    await window.MadFoodAPI.admin.restaurantStatus(id, backendStatus);
+                }
+
+                item.status = status;
+                localStorage.setItem("madFoodsDemo", JSON.stringify(data));
+                closeDocumentPreview();
+
+                const activePage = document.querySelector(".nav-link.active")?.dataset.page || "dashboard";
+                loadPage(activePage);
+                showToast(`${item.name || "Restaurant"} status updated successfully.`);
+            } catch (error) {
+                showToast(error.message || "Could not update status.");
+            }
+        }
+
+function approvalStatusClass(status) {
+            const value = String(status).toLowerCase();
+
+            if (["approved", "accepted", "online", "active"].includes(value)) {
+                return "success";
+            }
+
+            if (["pending", "review"].includes(value)) {
+                return "warning";
+            }
+
+            if (["rejected", "offline"].includes(value)) {
+                return "danger";
+            }
+
+            return "info";
+        }
+
+        function renderRestaurantApprovals() {
+            $("#pageContent").innerHTML = `
+                <div class="table-wrap">
+                    <div class="table-controls">
+                        <div class="search">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input placeholder="Search restaurant requests..." class="table-search-input">
+                        </div>
+                        <button class="btn primary" data-action="add" data-add-type="restaurants">Add New Partner</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Restaurant</th>
+                                <th>Owner</th>
+                                <th>City</th>
+                                <th>Rating</th>
+                                <th>Revenue</th>
+                                <th>Status</th>
+                                <th>Documents & Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${data.restaurants.map(item => `
+                                <tr>
+                                    <td>${item.name}</td>
+                                    <td>${item.owner}</td>
+                                    <td>${item.city}</td>
+                                    <td>⭐ ${item.rating}</td>
+                                    <td>₹${Number(item.revenue).toLocaleString("en-IN")}</td>
+                                    <td><span class="badge ${approvalStatusClass(item.status)}">${item.status}</span></td>
+                                    <td>
+                                        <div class="action-cell">
+                                            <button class="btn js-preview" data-type="restaurant" data-id="${item.id}">Review Request</button>
+                                            <button class="btn success js-status" data-type="restaurant" data-id="${item.id}" data-status="Approved">Approve</button>
+                                            <button class="btn danger js-status" data-type="restaurant" data-id="${item.id}" data-status="Rejected">Decline</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            `).join("")}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            // Table search
+            const searchInput = document.querySelector(".table-wrap .table-search-input");
+            if (searchInput) {
+                searchInput.addEventListener("input", function() {
+                    const keyword = this.value.toLowerCase().trim();
+                    const rows = document.querySelectorAll(".table-wrap tbody tr");
+                    rows.forEach(row => {
+                        const text = row.textContent.toLowerCase();
+                        row.style.display = text.includes(keyword) ? "" : "none";
+                    });
+                });
+            }
+        }
+
+        function renderPartnerApprovals() {
+            $("#pageContent").innerHTML = `
+                <div class="table-wrap">
+                    <div class="table-controls">
+                        <div class="search">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input placeholder="Search delivery partner requests..." class="table-search-input">
+                        </div>
+                        <button class="btn primary" data-action="add" data-add-type="partners">Add Partner</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Vehicle</th>
+                                <th>City</th>
+                                <th>Rating</th>
+                                <th>Deliveries</th>
+                                <th>Status</th>
+                                <th>Documents & Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${data.partners.map(item => `
+                                <tr>
+                                    <td>${item.name}</td>
+                                    <td>${item.vehicle}</td>
+                                    <td>${item.city}</td>
+                                    <td>⭐ ${item.rating}</td>
+                                    <td>${item.deliveries}</td>
+                                    <td><span class="badge ${approvalStatusClass(item.status)}">${item.status}</span></td>
+                                    <td>
+                                        <div class="action-cell">
+                                            <button class="btn js-preview" data-type="partner" data-id="${item.id}">Review Request</button>
+                                            <button class="btn success js-status" data-type="partner" data-id="${item.id}" data-status="Approved">Approve</button>
+                                            <button class="btn danger js-status" data-type="partner" data-id="${item.id}" data-status="Rejected">Decline</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            `).join("")}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            const searchInput = document.querySelector(".table-wrap .table-search-input");
+            if (searchInput) {
+                searchInput.addEventListener("input", function() {
+                    const keyword = this.value.toLowerCase().trim();
+                    const rows = document.querySelectorAll(".table-wrap tbody tr");
+                    rows.forEach(row => {
+                        const text = row.textContent.toLowerCase();
+                        row.style.display = text.includes(keyword) ? "" : "none";
+                    });
+                });
+            }
+        }
+
+        /* ================= LANGUAGE SWITCHING ================= */
+
+        const translations = {
+            en: {
+                dashboard: ["Master Dashboard", "Complete enterprise overview of the Mad Foods delivery platform."],
+                analytics: ["Revenue Analytics", "Revenue charts, order trends, user growth and performance."],
+                bi: ["Business Intelligence Dashboard", "Premium insights for business decisions."],
+                monitor: ["Real-Time Order Monitoring", "Monitor active orders in real time."],
+                tracking: ["Live Delivery Tracking", "Track delivery partner status and route progress."],
+                customers: ["Customer Management", "View customers, loyalty levels, points and activity."],
+                restaurants: ["Restaurant Management", "Approve, monitor and manage restaurants."],
+                partners: ["Delivery Partner Management", "Manage delivery partners, verification and performance."],
+                catalog: ["Food Catalog Management", "Manage food items, categories, pricing and availability."],
+                orders: ["Orders Management", "Track placed, preparing, delivered and cancelled orders."],
+                payments: ["Payments Management", "Track payments, refunds and commissions."],
+                reviews: ["Reviews & Ratings Moderation", "Moderate customer reviews and restaurant ratings."],
+                coupons: ["Coupon Management", "Create and monitor offers, campaigns and coupon usage."],
+                logs: ["User Activity Logs", "Audit admin and platform activity."],
+                notifications: ["Notifications Management", "Create and manage push notifications."],
+                cms: ["CMS Management", "Manage banners, homepage content and app pages."],
+                reports: ["Reports Center", "Download operational and finance reports."],
+                settings: ["System Settings", "Manage platform settings, tax, support and security."],
+                roles: ["Role & Permission Management", "Create admin roles and assign permissions."],
+                support: ["Support Center", "Receive calls, live chats and restaurant complaints."]
+            },
+            te: {
+                dashboard: ["మాస్టర్ డ్యాష్‌బోర్డ్", "కస్టమర్లు, రెస్టారెంట్లు, డెలివరీ, ఆర్డర్లు మరియు ఆదాయానికి పూర్తి అవలోకనం."],
+                analytics: ["ఆదాయ విశ్లేషణ", "ఆదాయ చార్ట్లు, ఆర్డర్ ట్రెండ్లు, వినియోగదారుల వృద్ధి."],
+                bi: ["బిజినెస్ ఇంటెలిజెన్స్", "వ్యాపార నిర్ణయాల కోసం ప్రీమియం సూచనలు."],
+                monitor: ["రియల్-టైమ్ ఆర్డర్లు", "ప్రస్తుతం ఉన్న ఆర్డర్లను ప్రత్యక్షంగా పర్యవేక్షించండి."],
+                tracking: ["లైవ్ డెలివరీ ట్రాకింగ్", "డెలివరీ భాగస్వాముల స్థితి మరియు మార్గాన్ని ట్రాక్ చేయండి."],
+                customers: ["కస్టమర్ నిర్వహణ", "కస్టమర్లు, లాయల్టీ స్థాయిలు, పాయింట్లు చూడండి."],
+                restaurants: ["రెస్టారెంట్ నిర్వహణ", "రెస్టారెంట్‌లను ఆమోదించండి, పర్యవేక్షించండి, నిర్వహించండి."],
+                partners: ["డెలివరీ పార్టనర్ నిర్వహణ", "డెలివరీ పార్టనర్ ధృవీకరణ మరియు పనితీరును నిర్వహించండి."],
+                catalog: ["ఫుడ్ కాటలాగ్", "ఆహార వస్తువులు, ధరలు, లభ్యత నిర్వహించండి."],
+                orders: ["ఆర్డర్ నిర్వహణ", "ఆర్డర్ల స్థితిని ట్రాక్ చేయండి."],
+                payments: ["పేమెంట్స్ నిర్వహణ", "చెల్లింపులు, రీఫండ్‌లు, కమిషన్‌లు ట్రాక్ చేయండి."],
+                reviews: ["రివ్యూల మోడరేషన్", "కస్టమర్ రివ్యూలు మరియు రేటింగ్‌లను నిర్వహించండి."],
+                coupons: ["కూపన్ నిర్వహణ", "ఆఫర్లు మరియు కూపన్ వినియోగాన్ని పర్యవేక్షించండి."],
+                logs: ["యూజర్ యాక్టివిటీ లాగ్స్", "అడ్మిన్ మరియు ప్లాట్‌ఫారమ్ కార్యకలాపాలను చూడండి."],
+                notifications: ["నోటిఫికేషన్స్", "పుష్ నోటిఫికేషన్లను సృష్టించి నిర్వహించండి."],
+                cms: ["CMS నిర్వహణ", "బ్యానర్లు మరియు యాప్ పేజీల కంటెంట్‌ను నిర్వహించండి."],
+                reports: ["రిపోర్ట్స్ సెంటర్", "ఆపరేషనల్ మరియు ఫైనాన్స్ రిపోర్ట్స్ డౌన్‌లోడ్ చేయండి."],
+                settings: ["సిస్టమ్ సెట్టింగ్స్", "ప్లాట్‌ఫారమ్, పన్ను, సపోర్ట్ మరియు భద్రతను నిర్వహించండి."],
+                roles: ["రోల్ & అనుమతులు", "అడ్మిన్ పాత్రలు మరియు అనుమతులు కేటాయించండి."],
+                support: ["సపోర్ట్ సెంటర్", "రెస్టారెంట్ కాల్స్, లైవ్ చాట్స్ మరియు ఫిర్యాదులు స్వీకరించండి."]
+            },
+            hi: {
+                dashboard: ["मास्टर डैशबोर्ड", "कस्टमर, रेस्टोरेंट, डिलीवरी, ऑर्डर और रेवेन्यू का पूरा अवलोकन."],
+                analytics: ["रेवेन्यू एनालिटिक्स", "रेवेन्यू चार्ट, ऑर्डर ट्रेंड और यूज़र ग्रोथ."],
+                bi: ["बिजनेस इंटेलिजेंस", "बिजनेस निर्णयों के लिए प्रीमियम इनसाइट्स."],
+                monitor: ["रीयल-टाइम ऑर्डर", "लाइव ऑर्डर्स को मॉनिटर करें."],
+                tracking: ["लाइव डिलीवरी ट्रैकिंग", "डिलीवरी पार्टनर स्टेटस और रूट ट्रैक करें."],
+                customers: ["कस्टमर मैनेजमेंट", "कस्टमर, लॉयल्टी लेवल और पॉइंट्स देखें."],
+                restaurants: ["रेस्टोरेंट मैनेजमेंट", "रेस्टोरेंट को अप्रूव, मॉनिटर और मैनेज करें."],
+                partners: ["डिलीवरी पार्टनर मैनेजमेंट", "डिलीवरी पार्टनर वेरिफिकेशन और परफॉर्मेंस मैनेज करें."],
+                catalog: ["फूड कैटलॉग", "फूड आइटम, कैटेगरी, प्राइस और उपलब्धता मैनेज करें."],
+                orders: ["ऑर्डर मैनेजमेंट", "ऑर्डर की स्थिति ट्रैक करें."],
+                payments: ["पेमेंट मैनेजमेंट", "पेमेंट, रिफंड और कमीशन ट्रैक करें."],
+                reviews: ["रिव्यू मॉडरेशन", "कस्टमर रिव्यू और रेटिंग मैनेज करें."],
+                coupons: ["कूपन मैनेजमेंट", "ऑफर और कूपन उपयोग मॉनिटर करें."],
+                logs: ["यूज़र एक्टिविटी लॉग्स", "एडमिन और प्लेटफ़ॉर्म गतिविधि देखें."],
+                notifications: ["नोटिफिकेशन", "पुश नोटिफिकेशन बनाएं और मैनेज करें."],
+                cms: ["CMS मैनेजमेंट", "बैनर और ऐप पेज कंटेंट मैनेज करें."],
+                reports: ["रिपोर्ट्स सेंटर", "ऑपरेशनल और फाइनेंस रिपोर्ट डाउनलोड करें."],
+                settings: ["सिस्टम सेटिंग्स", "प्लेटफ़ॉर्म, टैक्स, सपोर्ट और सिक्योरिटी मैनेज करें."],
+                roles: ["रोल और परमिशन", "एडमिन रोल और परमिशन असाइन करें."],
+                support: ["सपोर्ट सेंटर", "रेस्टोरेंट कॉल, लाइव चैट और शिकायतें प्राप्त करें."]
+            },
+            ta: {
+                dashboard: ["மாஸ்டர் டாஷ்போர்டு", "வாடிக்கையாளர்கள், உணவகங்கள், டெலிவரி, ஆர்டர்கள் மற்றும் வருவாய் முழு பார்வை."],
+                analytics: ["வருவாய் பகுப்பாய்வு", "வருவாய் சார்ட்கள், ஆர்டர் போக்குகள், பயனர் வளர்ச்சி."],
+                bi: ["பிசினஸ் இன்டெலிஜென்ஸ்", "வணிக முடிவுகளுக்கான பிரீமியம் தகவல்கள்."],
+                monitor: ["நேரடி ஆர்டர் கண்காணிப்பு", "செயலில் உள்ள ஆர்டர்களை நேரடியாக கண்காணிக்கவும்."],
+                tracking: ["லைவ் டெலிவரி டிராக்கிங்", "டெலிவரி பார்ட்னர் நிலை மற்றும் பாதையை கண்காணிக்கவும்."],
+                customers: ["வாடிக்கையாளர் மேலாண்மை", "வாடிக்கையாளர்கள், லாயல்டி நிலைகள் மற்றும் பாயிண்ட்களை பார்க்கவும்."],
+                restaurants: ["உணவக மேலாண்மை", "உணவகங்களை அங்கீகரித்து, கண்காணித்து, நிர்வகிக்கவும்."],
+                partners: ["டெலிவரி பார்ட்னர் மேலாண்மை", "டெலிவரி பார்ட்னர் சரிபார்ப்பு மற்றும் செயல்திறனை நிர்வகிக்கவும்."],
+                catalog: ["உணவு பட்டியல்", "உணவு பொருட்கள், விலை மற்றும் கிடைப்பை நிர்வகிக்கவும்."],
+                orders: ["ஆர்டர் மேலாண்மை", "ஆர்டர் நிலையை கண்காணிக்கவும்."],
+                payments: ["பணம் மேலாண்மை", "பணம், ரீஃபண்ட் மற்றும் கமிஷனை கண்காணிக்கவும்."],
+                reviews: ["விமர்சன மேலாண்மை", "வாடிக்கையாளர் விமர்சனங்கள் மற்றும் மதிப்பீடுகளை நிர்வகிக்கவும்."],
+                coupons: ["கூப்பன் மேலாண்மை", "ஆஃபர்கள் மற்றும் கூப்பன் பயன்பாட்டை கண்காணிக்கவும்."],
+                logs: ["பயனர் செயல்பாட்டு பதிவுகள்", "அட்மின் மற்றும் பிளாட்ஃபார்ம் செயல்பாடுகளை பார்க்கவும்."],
+                notifications: ["அறிவிப்புகள்", "புஷ் அறிவிப்புகளை உருவாக்கி நிர்வகிக்கவும்."],
+                cms: ["CMS மேலாண்மை", "பேனர்கள் மற்றும் ஆப் பக்க உள்ளடக்கத்தை நிர்வகிக்கவும்."],
+                reports: ["ரிப்போர்ட்ஸ் சென்டர்", "ஆபரேஷன் மற்றும் ஃபைனான்ஸ் ரிப்போர்ட்களை பதிவிறக்கவும்."],
+                settings: ["சிஸ்டம் செட்டிங்ஸ்", "பிளாட்ஃபார்ம், வரி, சப்போர்ட் மற்றும் பாதுகாப்பை நிர்வகிக்கவும்."],
+                roles: ["ரோல் & அனுமதிகள்", "அட்மின் ரோல்கள் மற்றும் அனுமதிகளை ஒதுக்கவும்."],
+                support: ["சப்போர்ட் சென்டர்", "உணவக அழைப்புகள், லைவ் சாட்கள் மற்றும் புகார்களை பெறுங்கள்."]
+            }
+        };
+
+        function applyLanguage(lang) {
+            localStorage.setItem("madFoodsLanguage", lang);
+
+            Object.keys(pages).forEach(key => {
+                if (translations[lang] && translations[lang][key]) {
+                    pages[key].title = translations[lang][key][0];
+                    pages[key].subtitle = translations[lang][key][1];
+                }
+            });
+
+            $$(".nav-link").forEach(link => {
+                const page = link.dataset.page;
+                const icon = link.querySelector("span")?.outerHTML || "";
+
+                if (translations[lang] && translations[lang][page]) {
+                    link.innerHTML = `${icon} ${translations[lang][page][0]}`;
+                }
+            });
+
+            // Update logo sub
+            const logoSub = document.querySelector(".logo-sub");
+            if (logoSub) {
+                const subMap = { en: "Enterprise Admin", te: "ఎంటర్‌ప్రైజ్ అడ్మిన్", hi: "एंटरप्राइज एडमिन",
+                ta: "எண்டர்பிரைஸ் அட்மின்" };
+                logoSub.textContent = subMap[lang] || "Enterprise Admin";
+            }
+
+            const activePage = document.querySelector(".nav-link.active")?.dataset.page || "dashboard";
+            loadPage(activePage);
+        }
+
+        function initLanguageSwitcher() {
+            const select = $("#languageSelect");
+            const savedLang = localStorage.getItem("madFoodsLanguage") || "en";
+
+            select.value = savedLang;
+            applyLanguage(savedLang);
+
+            select.addEventListener("change", () => {
+                applyLanguage(select.value);
+                showToast(`Language changed to ${select.options[select.selectedIndex].text}`);
+            });
+        }
+
+        function initDocumentModal() {
+            $("#closeDocModal").addEventListener("click", closeDocumentPreview);
+
+            $("#docModal").addEventListener("click", event => {
+                if (event.target.id === "docModal") {
+                    closeDocumentPreview();
+                }
+            });
+        }
+
+        /* ================= TOAST ================= */
+
+        function showToast(message) {
+            const toast = $("#toastBox");
+            if (!toast) return alert(message);
+            toast.textContent = message;
+            toast.classList.add("active");
+            clearTimeout(toast._timeout);
+            toast._timeout = setTimeout(() => toast.classList.remove("active"), 2500);
+        }
+
+        /* ================= DOWNLOAD HELPER ================= */
+
+        function downloadTextFile(filename, content) {
+            const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            URL.revokeObjectURL(link.href);
+        }
+
+        /* ================= ACTION MODAL ================= */
+
+        function openActionModal(title, subtitle, body) {
+            $("#actionTitle").textContent = title;
+            $("#actionSubtitle").textContent = subtitle;
+            $("#actionBody").innerHTML = body;
+            $("#actionModal").classList.add("active");
+        }
+
+        function closeActionModal() {
+            $("#actionModal")?.classList.remove("active");
+        }
+
+        function initActionModalClose() {
+            $("#closeActionModal")?.addEventListener("click", closeActionModal);
+            $("#actionModal")?.addEventListener("click", event => {
+                if (event.target.id === "actionModal") closeActionModal();
+            });
+        }
+
+        /* ================= FILTER, EXPORT, ADD BUTTONS ================= */
+
+        function initActionButtons() {
+            // Filter button
+            document.addEventListener("click", function(e) {
+                const filterBtn = e.target.closest("#filterBtn, [data-action='filter']");
+                if (filterBtn) {
+                    e.preventDefault();
+                    openActionModal("Filters", "Filter current module data", `
+                        <div class="form-grid">
+                            <input id="filterKeyword" placeholder="Search keyword / city / status">
+                            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                                <button class="btn primary" id="applyFilterBtn">Apply Filter</button>
+                                <button class="btn" id="clearFilterBtn">Clear Filter</button>
+                            </div>
+                        </div>
+                    `);
+
+                    document.getElementById("applyFilterBtn")?.addEventListener("click", function() {
+                        const keyword = document.getElementById("filterKeyword").value.toLowerCase().trim();
+                        const rows = document.querySelectorAll(".table-wrap tbody tr");
+                        let count = 0;
+                        rows.forEach(row => {
+                            const text = row.textContent.toLowerCase();
+                            if (text.includes(keyword)) {
+                                row.style.display = "";
+                                count++;
+                            } else {
+                                row.style.display = "none";
+                            }
+                        });
+                        closeActionModal();
+                        showToast(`${count} records found`);
+                    });
+
+                    document.getElementById("clearFilterBtn")?.addEventListener("click", function() {
+                        const rows = document.querySelectorAll(".table-wrap tbody tr");
+                        rows.forEach(row => row.style.display = "");
+                        closeActionModal();
+                        showToast("Filters cleared");
+                    });
+                }
+            });
+
+            // Export button
+            document.addEventListener("click", function(e) {
+                const exportBtn = e.target.closest("#exportBtn, [data-action='export']");
+                if (exportBtn) {
+                    e.preventDefault();
+                    const activePage = document.querySelector(".nav-link.active")?.dataset.page || "dashboard";
+                    const rows = getRowsForPage(activePage);
+                    const keys = getKeysForPage(activePage);
+
+                    if (rows.length && keys.length) {
+                        const csv = [
+                            keys.join(","),
+                            ...rows.map(row => keys.map(key => `"${String(row[key] ?? "").replaceAll('"', '""')}"`).join(","))
+                        ].join("\n");
+                        downloadTextFile(`madfoods-${activePage}-export.csv`, csv);
+                        showToast(`Export downloaded!`);
+                    } else {
+                        const revenue = data.orders.reduce((sum, order) => sum + Number(order.amount || 0), 0);
+                        const summary =
+                            `MAD FOODS DASHBOARD REPORT\n\nCustomers: ${data.customers.length}\nRestaurants: ${data.restaurants.length}\nDelivery Partners: ${data.partners.length}\nOrders: ${data.orders.length}\nRevenue: ₹${revenue.toLocaleString("en-IN")}\n`;
+                        downloadTextFile("madfoods-dashboard-report.txt", summary);
+                        showToast("Report downloaded!");
+                    }
+                }
+            });
+
+            // Add button
+            document.addEventListener("click", function(e) {
+                const addBtn = e.target.closest("[data-action='add']");
+                if (addBtn) {
+                    e.preventDefault();
+                    const type = addBtn.dataset.addType || "";
+                    openAddPanel(type);
+                }
+            });
+        }
+
+        function getRowsForPage(page) {
+            const map = {
+                customers: data.customers,
+                restaurants: data.restaurants,
+                partners: data.partners,
+                catalog: data.foods,
+                orders: data.orders,
+                monitor: data.orders,
+                payments: data.payments,
+                reviews: data.reviews,
+                coupons: data.coupons,
+                logs: data.logs
+            };
+            return map[page] || [];
+        }
+
+        function getKeysForPage(page) {
+            const map = {
+                customers: ["id", "name", "city", "orders", "points", "tier", "status"],
+                restaurants: ["id", "name", "owner", "city", "rating", "revenue", "status"],
+                partners: ["id", "name", "vehicle", "city", "rating", "deliveries", "status"],
+                catalog: ["name", "category", "restaurant", "price", "orders", "status"],
+                orders: ["id", "customer", "restaurant", "amount", "status", "payment"],
+                monitor: ["id", "customer", "restaurant", "amount", "status", "payment"],
+                payments: ["txn", "order", "method", "amount", "status"],
+                reviews: ["user", "restaurant", "rating", "review", "status"],
+                coupons: ["code", "type", "discount", "used", "status"],
+                logs: ["time", "user", "action"]
+            };
+            return map[page] || [];
+        }
+
+        function openAddPanel(forcedType = "") {
+            const page = forcedType || document.querySelector(".nav-link.active")?.dataset.page || "dashboard";
+            let body = "";
+            let title = "Add New Record";
+
+            // Orders
+            if (page === "orders" || page === "monitor") {
+                title = "Add New Order";
+                body = `
+                    <div class="form-grid">
+                        <input id="addCustomer" placeholder="Customer name">
+                        <input id="addRestaurant" placeholder="Restaurant name">
+                        <input id="addAmount" placeholder="Amount (₹)" type="number">
+                        <select id="addStatus">
+                            <option value="Preparing">Preparing</option>
+                            <option value="Out for Delivery">Out for Delivery</option>
+                            <option value="Delivered">Delivered</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                        <select id="addPayment">
+                            <option value="Paid">Paid</option>
+                            <option value="COD">COD</option>
+                            <option value="Refunded">Refunded</option>
+                            <option value="Pending">Pending</option>
+                        </select>
+                        <button class="btn primary" id="saveNewRecordBtn">Save Order</button>
+                    </div>
+                `;
+            }
+            // Payments
+            else if (page === "payments") {
+                title = "Add New Payment";
+                body = `
+                    <div class="form-grid">
+                        <input id="addOrder" placeholder="Order ID (e.g. ORD-XXXXX)">
+                        <select id="addMethod">
+                            <option value="UPI">UPI</option>
+                            <option value="Card">Card</option>
+                            <option value="COD">COD</option>
+                            <option value="Wallet">Wallet</option>
+                        </select>
+                        <input id="addAmount" placeholder="Amount (₹)" type="number">
+                        <select id="addStatus">
+                            <option value="Success">Success</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Refunded">Refunded</option>
+                            <option value="Failed">Failed</option>
+                        </select>
+                        <button class="btn primary" id="saveNewRecordBtn">Save Payment</button>
+                    </div>
+                `;
+            }
+            // Reviews
+            else if (page === "reviews") {
+                title = "Add New Review";
+                body = `
+                    <div class="form-grid">
+                        <input id="addUser" placeholder="User name">
+                        <input id="addRestaurant" placeholder="Restaurant name">
+                        <select id="addRating">
+                            <option value="5">⭐⭐⭐⭐⭐ 5</option>
+                            <option value="4">⭐⭐⭐⭐ 4</option>
+                            <option value="3">⭐⭐⭐ 3</option>
+                            <option value="2">⭐⭐ 2</option>
+                            <option value="1">⭐ 1</option>
+                        </select>
+                        <textarea id="addReview" placeholder="Review text" rows="3"></textarea>
+                        <select id="addStatus">
+                            <option value="Published">Published</option>
+                            <option value="Review">Under Review</option>
+                            <option value="Hidden">Hidden</option>
+                        </select>
+                        <button class="btn primary" id="saveNewRecordBtn">Save Review</button>
+                    </div>
+                `;
+            }
+            // Coupons
+            else if (page === "coupons") {
+                title = "Add New Coupon";
+                body = `
+                    <div class="form-grid">
+                        <input id="addCode" placeholder="Coupon code (e.g. SAVE50)">
+                        <input id="addType" placeholder="Offer type (e.g. Festival Offer)">
+                        <input id="addDiscount" placeholder="Discount (e.g. 50% or ₹100)">
+                        <input id="addUsed" placeholder="Times used" type="number" value="0">
+                        <select id="addStatus">
+                            <option value="Active">Active</option>
+                            <option value="Expired">Expired</option>
+                            <option value="Draft">Draft</option>
+                        </select>
+                        <button class="btn primary" id="saveNewRecordBtn">Save Coupon</button>
+                    </div>
+                `;
+            }
+            // Restaurants
+            else if (page === "restaurants") {
+                title = "Add Restaurant";
+                body = `
+                    <div class="form-grid">
+                        <input id="addName" placeholder="Restaurant name">
+                        <input id="addOwner" placeholder="Owner name">
+                        <input id="addCity" placeholder="City">
+                        <button class="btn primary" id="saveNewRecordBtn">Save Restaurant</button>
+                    </div>
+                `;
+            }
+            // Partners
+            else if (page === "partners") {
+                title = "Add Delivery Partner";
+                body = `
+                    <div class="form-grid">
+                        <input id="addName" placeholder="Partner name">
+                        <input id="addVehicle" placeholder="Vehicle number">
+                        <input id="addCity" placeholder="City">
+                        <button class="btn primary" id="saveNewRecordBtn">Save Partner</button>
+                    </div>
+                `;
+            }
+            // Customers
+            else if (page === "customers") {
+                title = "Add Customer";
+                body = `
+                    <div class="form-grid">
+                        <input id="addName" placeholder="Customer name">
+                        <input id="addCity" placeholder="City">
+                        <button class="btn primary" id="saveNewRecordBtn">Save Customer</button>
+                    </div>
+                `;
+            }
+            // Catalog/Food
+            else if (page === "catalog") {
+                title = "Add Food Item";
+                body = `
+                    <div class="form-grid">
+                        <input id="addName" placeholder="Food name">
+                        <input id="addCategory" placeholder="Category (e.g. Biryani, Tiffins)">
+                        <input id="addRestaurant" placeholder="Restaurant name">
+                        <input id="addPrice" placeholder="Price (₹)" type="number">
+                        <select id="addStatus">
+                            <option value="Live">Live</option>
+                            <option value="Paused">Paused</option>
+                            <option value="Coming Soon">Coming Soon</option>
+                        </select>
+                        <button class="btn primary" id="saveNewRecordBtn">Save Food Item</button>
+                    </div>
+                `;
+            }
+            // Default
+            else {
+                body = `
+                    <div class="form-grid">
+                        <input id="addName" placeholder="Record name">
+                        <input id="addCity" placeholder="City or category">
+                        <button class="btn primary" id="saveNewRecordBtn">Save Record</button>
+                    </div>
+                `;
+            }
+
+            openActionModal(title, "Create a new entry", body);
+
+            document.getElementById("saveNewRecordBtn")?.addEventListener("click", function() {
+                const name = document.getElementById("addName")?.value?.trim() ||
+                    document.getElementById("addCustomer")?.value?.trim() ||
+                    document.getElementById("addUser")?.value?.trim() ||
+                    document.getElementById("addCode")?.value?.trim();
+
+                // Orders
+                if (page === "orders" || page === "monitor") {
+                    const customer = document.getElementById("addCustomer").value.trim();
+                    const restaurant = document.getElementById("addRestaurant").value.trim();
+                    const amount = parseFloat(document.getElementById("addAmount").value) || 0;
+                    const status = document.getElementById("addStatus").value;
+                    const payment = document.getElementById("addPayment").value;
+                    if (!customer || !restaurant) {
+                        showToast("Please enter customer and restaurant names");
+                        return;
+                    }
+                    data.orders.push({
+                        id: "ORD-" + String(Date.now()).slice(-5),
+                        customer: customer,
+                        restaurant: restaurant,
+                        amount: amount,
+                        status: status,
+                        payment: payment
+                    });
+                    localStorage.setItem("madFoodsDemo", JSON.stringify(data));
+                    closeActionModal();
+                    loadPage(page);
+                    showToast(`Order for ${customer} added!`);
+                    return;
+                }
+
+                // Payments
+                if (page === "payments") {
+                    const order = document.getElementById("addOrder").value.trim();
+                    const method = document.getElementById("addMethod").value;
+                    const amount = parseFloat(document.getElementById("addAmount").value) || 0;
+                    const status = document.getElementById("addStatus").value;
+                    if (!order) {
+                        showToast("Please enter an Order ID");
+                        return;
+                    }
+                    data.payments.push({
+                        txn: "TXN-" + String(Date.now()).slice(-5),
+                        order: order,
+                        method: method,
+                        amount: amount,
+                        status: status
+                    });
+                    localStorage.setItem("madFoodsDemo", JSON.stringify(data));
+                    closeActionModal();
+                    loadPage(page);
+                    showToast(`Payment for ${order} added!`);
+                    return;
+                }
+
+                // Reviews
+                if (page === "reviews") {
+                    const user = document.getElementById("addUser").value.trim();
+                    const restaurant = document.getElementById("addRestaurant").value.trim();
+                    const rating = parseInt(document.getElementById("addRating").value) || 5;
+                    const review = document.getElementById("addReview").value.trim() || "Great experience!";
+                    const status = document.getElementById("addStatus").value;
+                    if (!user || !restaurant) {
+                        showToast("Please enter user and restaurant names");
+                        return;
+                    }
+                    data.reviews.push({
+                        user: user,
+                        restaurant: restaurant,
+                        rating: rating,
+                        review: review,
+                        status: status
+                    });
+                    localStorage.setItem("madFoodsDemo", JSON.stringify(data));
+                    closeActionModal();
+                    loadPage(page);
+                    showToast(`Review from ${user} added!`);
+                    return;
+                }
+
+                // Coupons
+                if (page === "coupons") {
+                    const code = document.getElementById("addCode").value.trim().toUpperCase();
+                    const type = document.getElementById("addType").value.trim() || "Offer";
+                    const discount = document.getElementById("addDiscount").value.trim() || "10%";
+                    const used = parseInt(document.getElementById("addUsed").value) || 0;
+                    const status = document.getElementById("addStatus").value;
+                    if (!code) {
+                        showToast("Please enter a coupon code");
+                        return;
+                    }
+                    data.coupons.push({
+                        code: code,
+                        type: type,
+                        discount: discount,
+                        used: used,
+                        status: status
+                    });
+                    localStorage.setItem("madFoodsDemo", JSON.stringify(data));
+                    closeActionModal();
+                    loadPage(page);
+                    showToast(`Coupon ${code} added!`);
+                    return;
+                }
+
+                // Restaurants
+                if (page === "restaurants") {
+                    const name = document.getElementById("addName").value.trim();
+                    const owner = document.getElementById("addOwner").value.trim() || "New Owner";
+                    const city = document.getElementById("addCity").value.trim() || "Hyderabad";
+                    if (!name) {
+                        showToast("Please enter restaurant name");
+                        return;
+                    }
+                    data.restaurants.push({
+                        id: "R" + Math.floor(Math.random() * 90000 + 10000),
+                        name: name,
+                        owner: owner,
+                        city: city,
+                        rating: 4.5,
+                        revenue: 0,
+                        status: "Pending",
+                        documents: { license: "Uploaded", gst: "Uploaded", ownerId: "Uploaded", menu: "Uploaded" }
+                    });
+                    localStorage.setItem("madFoodsDemo", JSON.stringify(data));
+                    closeActionModal();
+                    loadPage("restaurants");
+                    showToast(`Restaurant "${name}" added!`);
+                    return;
+                }
+
+                // Partners
+                if (page === "partners") {
+                    const name = document.getElementById("addName").value.trim();
+                    const vehicle = document.getElementById("addVehicle").value.trim() || "AP00XX0000";
+                    const city = document.getElementById("addCity").value.trim() || "Hyderabad";
+                    if (!name) {
+                        showToast("Please enter partner name");
+                        return;
+                    }
+                    data.partners.push({
+                        id: "D" + Math.floor(Math.random() * 90000 + 10000),
+                        name: name,
+                        vehicle: vehicle,
+                        city: city,
+                        rating: 4.3,
+                        deliveries: 0,
+                        status: "Pending",
+                        documents: { aadhaar: "Uploaded", license: "Uploaded", vehicleRC: "Uploaded", address: "Uploaded" }
+                    });
+                    localStorage.setItem("madFoodsDemo", JSON.stringify(data));
+                    closeActionModal();
+                    loadPage("partners");
+                    showToast(`Partner "${name}" added!`);
+                    return;
+                }
+
+                // Customers
+                if (page === "customers") {
+                    const name = document.getElementById("addName").value.trim();
+                    const city = document.getElementById("addCity").value.trim() || "Hyderabad";
+                    if (!name) {
+                        showToast("Please enter customer name");
+                        return;
+                    }
+                    data.customers.push({
+                        id: "C" + Math.floor(Math.random() * 90000 + 10000),
+                        name: name,
+                        city: city,
+                        orders: 0,
+                        points: 0,
+                        tier: "Bronze",
+                        status: "Active"
+                    });
+                    localStorage.setItem("madFoodsDemo", JSON.stringify(data));
+                    closeActionModal();
+                    loadPage("customers");
+                    showToast(`Customer "${name}" added!`);
+                    return;
+                }
+
+                // Catalog/Food
+                if (page === "catalog") {
+                    const name = document.getElementById("addName").value.trim();
+                    const category = document.getElementById("addCategory").value.trim() || "General";
+                    const restaurant = document.getElementById("addRestaurant").value.trim() || "Mad Foods Kitchen";
+                    const price = parseFloat(document.getElementById("addPrice").value) || 99;
+                    const status = document.getElementById("addStatus").value;
+                    if (!name) {
+                        showToast("Please enter food name");
+                        return;
+                    }
+                    data.foods.push({
+                        name: name,
+                        category: category,
+                        restaurant: restaurant,
+                        price: price,
+                        orders: 0,
+                        status: status
+                    });
+                    localStorage.setItem("madFoodsDemo", JSON.stringify(data));
+                    closeActionModal();
+                    loadPage("catalog");
+                    showToast(`Food item "${name}" added!`);
+                    return;
+                }
+
+                // Generic fallback
+                if (!name) {
+                    showToast("Please enter a name");
+                    return;
+                }
+                showToast(`"${name}" added to ${page}! (Demo)`);
+                closeActionModal();
+            });
+        }
+
+        /* ================= EVENT DELEGATION FOR DYNAMIC BUTTONS ================= */
+
+        function initDelegatedEvents() {
+            document.addEventListener("click", function(e) {
+                // Document preview
+                const previewBtn = e.target.closest(".js-preview");
+                if (previewBtn) {
+                    e.preventDefault();
+                    openDocumentPreview(previewBtn.dataset.type, previewBtn.dataset.id);
+                }
+
+                // Status update (Accept/Reject)
+                const statusBtn = e.target.closest(".js-status");
+                if (statusBtn) {
+                    e.preventDefault();
+                    updateRequestStatus(statusBtn.dataset.type, statusBtn.dataset.id, statusBtn.dataset.status);
+                }
+
+                // Support - Answer Call
+                const answerBtn = e.target.closest(".js-answer-call");
+                if (answerBtn) {
+                    e.preventDefault();
+                    showToast("📞 Call connected!");
+                    answerBtn.textContent = "✅ Connected";
+                    answerBtn.disabled = true;
+                    answerBtn.classList.remove("success");
+                    answerBtn.classList.add("warning");
+                }
+
+                // Support - Resolve Ticket
+                const resolveBtn = e.target.closest(".js-resolve-ticket");
+                if (resolveBtn) {
+                    e.preventDefault();
+                    showToast("✅ Issue resolved!");
+                    const card = resolveBtn.closest(".support-card");
+                    if (card) card.style.opacity = "0.5";
+                    resolveBtn.textContent = "✅ Resolved";
+                    resolveBtn.disabled = true;
+                }
+
+                // Support - Open Chat
+                const chatBtn = e.target.closest(".js-open-chat");
+                if (chatBtn) {
+                    e.preventDefault();
+                    const restaurant = chatBtn.dataset.restaurant;
+                    const topic = chatBtn.dataset.topic;
+                    const box = document.getElementById("chatPreview");
+                    if (box) {
+                        box.innerHTML = `
+                            <div class="chat-box">
+                                <b>💬 ${restaurant}</b>
+                                <div class="chat-message"><strong>Restaurant:</strong> ${topic}</div>
+                                <div class="chat-message"><strong>Admin:</strong> Hello! Mad Foods support here. How can we help?</div>
+                                <div style="display:flex;gap:8px;margin-top:10px;">
+                                    <input id="chatReply" placeholder="Type reply..." style="flex:1;padding:8px 12px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;color:var(--text);">
+                                    <button class="btn primary" id="sendChatReply">Send</button>
+                                </div>
+                            </div>
+                        `;
+                        document.getElementById("sendChatReply")?.addEventListener("click", function() {
+                            const reply = document.getElementById("chatReply")?.value.trim();
+                            if (reply) {
+                                const msgs = document.querySelector(".chat-box");
+                                const newMsg = document.createElement("div");
+                                newMsg.className = "chat-message";
+                                newMsg.innerHTML = `<strong>Admin:</strong> ${reply}`;
+                                msgs.insertBefore(newMsg, msgs.lastElementChild);
+                                document.getElementById("chatReply").value = "";
+                                showToast("Reply sent!");
+                            }
+                        });
+                    }
+                }
+            });
+        }
+
+        /* ================= NOTIFICATION BELL ================= */
+
+        function initNotificationBell() {
+            const bell = document.getElementById("notificationBell");
+            if (bell) {
+                bell.addEventListener("click", function() {
+                    const notifs = data.notifications || [];
+                    if (notifs.length) {
+                        const list = notifs.slice(0, 5).map(n =>
+                            `<div class="live-item" style="border-left-color:var(--info);">
+                                <div><b>${n.title}</b><div class="tiny muted">${n.message}</div></div>
+                                <span class="badge ${badgeClass(n.status)}">${n.status}</span>
+                            </div>`
+                        ).join("");
+                        openActionModal("🔔 Notifications", "Recent notifications", list || '<p class="muted">No notifications</p>');
+                    } else {
+                        showToast("No new notifications");
+                    }
+                });
+            }
+        }
+
+        /* ================= GLOBAL SEARCH ================= */
+
+        function initGlobalSearch() {
+            const search = document.getElementById("globalSearch");
+            if (search) {
+                search.addEventListener("keydown", function(e) {
+                    if (e.key === "Enter") {
+                        const keyword = this.value.trim().toLowerCase();
+                        if (!keyword) {
+                            showToast("Enter a search term");
+                            return;
+                        }
+
+                        // Search across all data
+                        let results = [];
+                        Object.keys(data).forEach(key => {
+                            if (Array.isArray(data[key])) {
+                                data[key].forEach(item => {
+                                    const match = Object.values(item).some(val =>
+                                        String(val).toLowerCase().includes(keyword)
+                                    );
+                                    if (match) results.push({ module: key, item: item });
+                                });
+                            }
+                        });
+
+                        if (results.length) {
+                            const resultHtml = results.slice(0, 10).map(r =>
+                                `<div class="live-item" style="border-left-color:var(--info);">
+                                    <div><b>${r.module}</b><div class="tiny muted">${Object.values(r.item).join(" • ")}</div></div>
+                                </div>`
+                            ).join("");
+                            openActionModal(`🔍 Search Results (${results.length})`, `Found ${results.length} matches for "${keyword}"`,
+                                resultHtml);
+                        } else {
+                            showToast(`No results found for "${keyword}"`);
+                        }
+                    }
+                });
+            }
+        }
+
+        /* ================= INIT ================= */
+
+        function init() {
+            initAuth();
+            initNavigation();
+            initTheme();
+            initMobile();
+            initProfileUpload();
+            initLanguageSwitcher();
+            initDocumentModal();
+            initActionModalClose();
+            initActionButtons();
+            initDelegatedEvents();
+            initNotificationBell();
+            initGlobalSearch();
+        }
+
+        // Override loadPage to handle dynamic buttons
+        const originalLoadPage = loadPage;
+        loadPage = function(page) {
+            originalLoadPage(page);
+
+            // Re-bind any dynamic elements after page load
+            setTimeout(() => {
+                // Table search inputs
+                document.querySelectorAll(".table-search-input").forEach(input => {
+                    input.addEventListener("input", function() {
+                        const keyword = this.value.toLowerCase().trim();
+                        const rows = this.closest(".table-wrap")?.querySelectorAll("tbody tr") || [];
+                        rows.forEach(row => {
+                            const text = row.textContent.toLowerCase();
+                            row.style.display = text.includes(keyword) ? "" : "none";
+                        });
+                    });
+                });
+            }, 100);
+        };
+
+        // Initialize
+        document.addEventListener("DOMContentLoaded", init);
+    </script>
+
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+
+</html>

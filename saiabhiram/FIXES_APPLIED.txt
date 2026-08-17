@@ -1,0 +1,19 @@
+MadFood Final Clean Connected - Fixes Applied
+
+1. Fixed Helmet Content Security Policy so the frontend inline scripts/event handlers can run
+   and Chart.js can load from jsDelivr.
+2. Allowed frontend-to-backend development API connections on localhost:5000 / 127.0.0.1:5000.
+3. Fixed customer/admin/restaurant login request: password is now actually sent to /api/auth/login.
+4. Registration already sends the password; MongoDB User.create() will now be reached once the
+   frontend loading/CSP issue is resolved.
+5. Node syntax checks passed for the modified backend and API JavaScript files.
+
+Run:
+  cd madfood-backend\madfood-backend
+  npm install
+  npm run dev
+
+Open:
+  http://localhost:5000/newlogin.html
+
+Do not commit a real .env file or MongoDB password to source control.

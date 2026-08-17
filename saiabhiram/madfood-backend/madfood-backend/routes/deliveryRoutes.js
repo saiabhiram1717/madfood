@@ -1,0 +1,11 @@
+const router=require("express").Router();
+const c=require("../controllers/deliveryController");
+const auth=require("../middleware/authMiddleware");
+const role=require("../middleware/roleMiddleware");
+const asyncHandler=require("../middleware/asyncHandler");
+router.use(auth,role("delivery"));
+router.get("/available",asyncHandler(c.available));
+router.get("/orders",asyncHandler(c.mine));
+router.post("/orders/:id/accept",asyncHandler(c.accept));
+router.patch("/orders/:id/status",asyncHandler(c.updateStatus));
+module.exports=router;
